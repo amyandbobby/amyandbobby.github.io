@@ -22,20 +22,18 @@
 <link rel="preload" as="image" href="../assets/beach-twirl.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script>
-/* Decide before the first paint how guests arrive: under a sheet of vellum that lifts away.
-   ?open=1 always shows the full opening, ?skip=1 never does. A link to a section (#rsvp…) goes straight
-   there; a visit within 6 hours of the last one gets a shorter opening. */
+/* Decide before the first paint how guests arrive: under a sheet of vellum that lifts away, in full, every visit.
+   ?skip=1 leaves it out (for checking the page), and a link to a section (#rsvp…) goes straight there. */
 (function () {
-  var de = document.documentElement, q = location.search, veil = true, quick = false;
+  var de = document.documentElement, q = location.search, veil = true;
   de.classList.add('js');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) de.classList.add('reduced');
   try {
     if (/[?&]skip=1/.test(q) || location.hash.length > 1 || reduced) veil = false;
-    else if (!/[?&]open=1/.test(q) && Date.now() - (+localStorage.getItem('ab-opened') || 0) < 216e5) quick = true;
   } catch (_) {}
   if (veil) {
-    de.classList.add('veiled'); if (quick) de.classList.add('veil-quick');
+    de.classList.add('veiled');
     try { history.scrollRestoration = 'manual'; } catch (_) {}
     // safety net: if the opening never starts, take the vellum away and give guests the page
     setTimeout(function () {
@@ -1666,19 +1664,16 @@ window.Motion = (function () {
 (function () {
   var de = document.documentElement, $ = function (id) { return document.getElementById(id); }, veil = $('veil');
   if (!de.classList.contains('veiled')) { if (veil) veil.remove(); Motion.heroIntro(); return; }
-  var reduced = Motion.reduced, quick = de.classList.contains('veil-quick'), music = !!CONFIG.music, state = 'drawing', anims = [];
+  var reduced = Motion.reduced, music = !!CONFIG.music, state = 'drawing', anims = [], begun = false;
   // ?freeze=ms holds the opening at one moment: a design check for this computer only
   var fz = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]freeze=(\d+)/.exec(location.search);
   scrollTo(0, 0);
   function A(el, kf, o) { if (!el || !el.animate) return null; var a = el.animate(kf, Object.assign({ fill: 'forwards' }, o)); anims.push(a); return a; }
   function all(sel) { return Array.prototype.slice.call(veil.querySelectorAll(sel)); }
 
-  // the photograph starts coming into focus beneath the vellum straight away
-  var bg = document.querySelector('#top .hero-bg'); if (bg) bg.classList.add('in');
-
   // the laurel draws itself: stems first, leaves unfurling up each side, the initials written in, the bow, the date
   function draw() {
-    if (quick || !veil.animate) { veil.classList.add('drawn'); return 0; }
+    if (!veil.animate) { veil.classList.add('drawn'); return 0; }
     var E = 'cubic-bezier(.45,0,.2,1)', Eo = 'cubic-bezier(.22,1,.36,1)';
     all('.v-stem').forEach(function (p) { A(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1050, delay: 150, easing: E }); });
     ['.v-left', '.v-right'].forEach(function (side) {
@@ -1708,9 +1703,8 @@ window.Motion = (function () {
   function done() {
     if (state === 'done') return;
     state = 'done';
-    de.classList.remove('veiled', 'veil-quick');
+    de.classList.remove('veiled');
     if (veil.parentNode) veil.remove();
-    try { localStorage.setItem('ab-opened', String(Date.now())); } catch (_) {}
     try { history.scrollRestoration = 'auto'; } catch (_) {}
   }
 
@@ -1728,27 +1722,38 @@ window.Motion = (function () {
     });
   }
 
-  var drawMs = draw(), liftAt = quick ? 450 : drawMs + 300;
-  if (fz) {
-    var at = +fz[1];
-    setTimeout(function () {
-      var drawn = anims.slice();
-      if (at >= liftAt) lift(false);
-      var lifting = anims.slice(drawn.length);
-      drawn.forEach(function (a) { a.pause(); a.currentTime = at; });
-      lifting.forEach(function (a) { a.pause(); a.currentTime = at - liftAt; });
-    }, 30);
-    window.__veilReady = true;
-    return;
+  function begin() {
+    if (begun) return; begun = true;
+    // the photograph starts coming into focus beneath the vellum as the laurel draws
+    var bg = document.querySelector('#top .hero-bg'); if (bg) bg.classList.add('in');
+    var drawMs = draw(), liftAt = drawMs + 300;
+    if (fz) {
+      var at = +fz[1];
+      setTimeout(function () {
+        var drawn = anims.slice();
+        if (at >= liftAt) lift(false);
+        var lifting = anims.slice(drawn.length);
+        drawn.forEach(function (a) { a.pause(); a.currentTime = at; });
+        lifting.forEach(function (a) { a.pause(); a.currentTime = at - liftAt; });
+      }, 30);
+      return;
+    }
+    if (music) {
+      setTimeout(function () { state = 'waiting'; A($('veiltap'), [{ opacity: 0 }, { opacity: .85 }], { duration: 900 }); }, drawMs);
+      veil.addEventListener('click', function () { startMusic(); lift(false); });
+    } else {
+      setTimeout(function () { lift(false); }, liftAt);
+      veil.addEventListener('click', function () { lift(true); });
+      setTimeout(function () { lift(true); }, 7000);   // whatever happens, guests always get the page
+    }
   }
-  if (music) {
-    setTimeout(function () { state = 'waiting'; A($('veiltap'), [{ opacity: 0 }, { opacity: .85 }], { duration: 900 }); }, quick ? 0 : drawMs);
-    veil.addEventListener('click', function () { startMusic(); lift(false); });
-  } else {
-    setTimeout(function () { lift(false); }, liftAt);
-    veil.addEventListener('click', function () { lift(true); });
-    setTimeout(function () { lift(true); }, 7000);   // whatever happens, guests always get the page
-  }
+  // it begins only once the page is in view, so a guest who opens the link in a background tab still sees all of it
+  if (document.hidden && !fz) {
+    document.addEventListener('visibilitychange', function seen() {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', seen); begin();
+    });
+  } else begin();
   addEventListener('keydown', function (e) { if (state !== 'done' && /^(Escape|Enter| )$/.test(e.key)) { if (music) startMusic(); lift(!music); } });
   window.__veilReady = true;
 })();

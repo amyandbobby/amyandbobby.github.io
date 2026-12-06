@@ -23,7 +23,7 @@ Then visit http://localhost:8420/.
 
 Two URL options help when checking the intro: `?skip=1` shows the finished card straight away, and `?t=3.5` freezes the intro at 3.5 seconds.
 
-The wedding website has its own: `?open=1` always shows the full opening, `?skip=1` goes straight to the page, and `?open=1&freeze=1800` holds the opening at 1.8 seconds (on your own computer only). Guests who visited in the last 6 hours get a shorter opening; a link to a section such as `#rsvp` goes straight there; a tap or key press skips ahead. To play a song, set `CONFIG.music` to an audio file: the opening then waits on "Tap to open" (phones only allow sound after a tap), and a small pause button appears.
+The wedding website plays its opening in full on every visit, starting once the page is in view: `?skip=1` goes straight to the page, and `?freeze=1800` holds the opening at 1.8 seconds (on your own computer only). A link to a section such as `#rsvp` goes straight there; a tap or key press skips ahead. To play a song, set `CONFIG.music` to an audio file: the opening then waits on "Tap to open" (phones only allow sound after a tap), and a small pause button appears.
 
 ## Edit the details
 
