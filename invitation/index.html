@@ -149,7 +149,7 @@ img{display:block}
 
 /* ───────────── hero: their photograph, full screen ───────────── */
 .hero{position:relative;width:100%;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#1E2117;color:var(--cream)}
-.hero .card{position:relative;height:100%;display:grid;justify-items:center;align-items:end;text-align:center;padding:var(--pad-t) var(--pad-x) calc(var(--pad-b) + clamp(54px, 9svh, 96px))}
+.hero .card{position:relative;height:100%;display:grid;justify-items:center;align-items:end;text-align:center;padding:var(--pad-t) var(--pad-x) calc(var(--pad-b) + clamp(24px, 3svh, 36px))}
 .hero-bg{position:absolute;inset:0;overflow:hidden;will-change:transform}
 /* the slideshow: each photograph fades in over the last, which stays beneath it until it is covered, then lets go */
 .slides{position:absolute;inset:0;z-index:0;transform-origin:50% 40%}
@@ -172,7 +172,7 @@ img{display:block}
 .hero .dbl{color:var(--cream)}
 .hero-date{font:600 clamp(16px, 2vw, 21px)/1.4 var(--disp);letter-spacing:.32em;margin-right:-.32em;text-transform:uppercase;margin-top:clamp(12px, 2svh, 20px)}
 /* in place of a button, an invitation to scroll on, over a hairline with a bead of light running down it */
-.hero-more{margin-top:clamp(22px, 4svh, 40px);display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--cream);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hero-more{margin-top:clamp(52px, 10svh, 100px);display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--cream);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .hero-more span{font:600 clamp(12px, 1.1vw, 13px)/1.4 var(--caps);letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;opacity:.92;transition:opacity .3s ease}
 .hero-more:hover span{opacity:1}
 .hero-more:focus-visible{outline:1.5px solid var(--cream);outline-offset:6px}
@@ -180,16 +180,12 @@ img{display:block}
 .hero-more i::after{content:"";position:absolute;left:0;top:0;width:1px;height:45%;background:linear-gradient(rgba(243,236,224,0),#F3ECE0);transform:translateY(-100%);
   animation:drip 2.4s cubic-bezier(.55,0,.35,1) infinite}
 @keyframes drip{0%{transform:translateY(-100%)}75%,100%{transform:translateY(230%)}}
-/* the slideshow's controls, bottom left: pause, and a hairline for each photograph that fills while it is up */
+/* the slideshow's controls, bottom left: a hairline for each photograph that fills while it is up (tap one to go to it) */
 .sl-ctl{position:absolute;z-index:3;left:max(16px, env(safe-area-inset-left));bottom:max(14px, env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;
   color:var(--cream);opacity:0;transition:opacity 1.2s ease}
 .hero.alive .sl-ctl{opacity:.9}
 .sl-ctl button{-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sl-ctl button:focus-visible{outline:1.5px solid var(--cream);outline-offset:3px}
-.sl-ctl .sl-pause{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,236,224,.5);background:rgba(18,20,12,.18)}
-.sl-pause svg{width:11px;height:11px;fill:currentColor}
-.sl-pause .pl,.sl-pause.paused .pa{display:none}
-.sl-pause.paused .pl{display:block}
 .sl-dots{display:flex}
 .sl-ctl .sl-dot{width:26px;height:32px;padding:0 4px;display:flex;align-items:center}
 .sl-dot i{display:block;width:100%;height:1.5px;border-radius:1px;background:rgba(243,236,224,.36);overflow:hidden}
@@ -717,7 +713,7 @@ html.veiled .veil{display:block}
       </div>
     </div>
     <div class="hero-in">
-      <p class="hero-eyebrow" data-m="up" style="--d:500ms">We're getting married</p>
+      <p class="hero-eyebrow" data-m="up" style="--d:500ms">We're getting married!</p>
       <h1 class="hero-names" id="h-top" tabindex="-1" data-m="ink" style="--d:750ms">Amy <span class="amp">&amp;</span> Bobby</h1>
       <div class="dbl" data-m="rule" style="--d:1250ms" aria-hidden="true"></div>
       <p class="hero-date" data-m="up" style="--d:1400ms">Sunday · March 7 · 2027</p>
@@ -728,7 +724,6 @@ html.veiled .veil{display:block}
     </div>
   </div>
   <div class="sl-ctl" id="slctl" role="group" aria-label="Slideshow">
-    <button class="sl-pause" type="button" id="slpause" aria-label="Pause the slideshow"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="pa" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="pl" d="M3.6 1.8v8.4L10.2 6z"/></svg></button>
     <div class="sl-dots"><button class="sl-dot on" type="button" aria-label="Photograph 1 of 4" aria-current="true"><i></i></button><button class="sl-dot" type="button" aria-label="Photograph 2 of 4"><i></i></button><button class="sl-dot" type="button" aria-label="Photograph 3 of 4"><i></i></button><button class="sl-dot" type="button" aria-label="Photograph 4 of 4"><i></i></button></div>
   </div>
 </header>
@@ -1222,11 +1217,11 @@ window.Motion = (function () {
   } else rest.forEach(show);
 
   /* the slideshow on the first screen: each photograph holds for three and a half seconds with a slow push-in, then the next fades in
-     over it. It waits while the first screen is out of view or the tab is hidden, and the pause button holds it.
-     With reduced motion it starts paused, and the photographs change without fading. */
+     over it. It waits while the first screen is out of view or the tab is hidden. With reduced motion it stays on the first
+     photograph (the hairlines still go to the others), and the photographs change without fading. */
   var slides = (function () {
-    var box = $('#slides'), ctl = $('#slctl'), btn = $('#slpause');
-    if (!box || !ctl || !btn) return { start: function () {} };
+    var box = $('#slides'), ctl = $('#slctl');
+    if (!box || !ctl) return { start: function () {} };
     var imgs = $$('.slide', box), dots = $$('.sl-dot', ctl), HOLD = 3500;
     var cur = 0, started = false, held = reduced, away = false, hidden = document.hidden, timer = 0, due = 0, left = HOLD;
     function go(n) {
@@ -1249,14 +1244,12 @@ window.Motion = (function () {
       if (img.decode) img.decode().then(up, up);
       setTimeout(up, 400);
     }
-    function label() { btn.classList.toggle('paused', held); btn.setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow'); }
-    btn.addEventListener('click', function () { held = !held; label(); sync(); });
     dots.forEach(function (d, i) {
       d.addEventListener('click', function () { if (i === cur) return; clearTimeout(timer); timer = 0; left = HOLD; go(i); sync(); });
     });
     document.addEventListener('visibilitychange', function () { hidden = document.hidden; sync(); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { away = !es[0].isIntersecting; sync(); }).observe(hero);
-    label(); sync();
+    sync();
     return { start: function () {
       if (started) return; started = true; imgs[0].classList.add('kb'); sync();
       imgs.forEach(function (img) { if (img.decode) img.decode().catch(function () {}); });
