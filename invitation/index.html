@@ -267,11 +267,12 @@ html.reduced .vellum{display:none !important}
 /* the roses: painted by Redoute, laid over the frame at two corners and running off the edge of the card; sized with the
    card (the pictures are drawn for a card 640px wide) */
 .invite .posy{position:absolute;z-index:-1;height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
-.invite .posy.tl{top:0;left:0;width:43.52%}
-.invite .posy.br{right:0;bottom:0;width:42.73%}
+.invite .posy.tl{top:0;left:0;width:38.44%}      /* drawn for a card 640px wide: 246, 224 and 640 of its units across */
+.invite .posy.tr{top:0;right:0;width:35%}
+.invite .posy.meadow{left:0;bottom:0;width:100%}
 .invite .orn.b{margin-top:clamp(26px, 4vw, 36px)}
 
-/* countdown over the peonies */
+/* countdown over their photo by the sea */
 #countdown{min-height:min(100svh, 920px);justify-content:center}
 #countdown .bgimg img{object-position:50% 40%}
 #countdown .bgimg::after{background:radial-gradient(90% 70% at 50% 50%, rgba(22,24,16,.62), rgba(22,24,16,.76) 70%, rgba(22,24,16,.9))}
@@ -307,7 +308,6 @@ html.reduced .vellum{display:none !important}
 .chap h3{font:500 clamp(30px, 3.6vw, 42px)/1.1 var(--disp);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
 .chap .kicker{display:block;font:italic 400 clamp(21px, 2.2vw, 24px)/1.4 var(--body);letter-spacing:0;margin:6px 0 16px;text-transform:none;color:var(--rose-ink)}
 .chap p.body{font:400 clamp(19px, 1.7vw, 21px)/1.7 var(--body);color:var(--ink-2);max-width:30em}
-.todo{font-style:italic}
 @media (max-width:760px){
   .chap,.chap:nth-child(even){grid-template-columns:1fr;text-align:center;gap:44px}
   .chap:nth-child(even) .pic{order:0}
@@ -472,11 +472,9 @@ textarea:focus{outline:none;background-color:rgba(142,59,82,.035)}
 .foot{position:relative;min-height:min(92svh, max(860px, 40vw));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;
   padding:120px var(--pad-x) max(56px, env(safe-area-inset-bottom));color:var(--cream);background:#1E2117;overflow:hidden}
 .foot > :not(.bgimg){position:relative;z-index:1}
-.foot .bgimg img{object-position:50% 17%}
-.foot .bgimg::after{background:linear-gradient(180deg,rgba(18,20,12,.2),rgba(18,20,12,.25) 45%,rgba(18,20,12,.82))}
-.foot .kicker{color:#E6D6B2;margin-bottom:4px}
-.foot-names{font:400 clamp(52px, 14vw, 130px)/1.05 var(--script);white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.4)}
-.foot .dbl{color:var(--cream);margin:18px 0}
+.foot .bgimg img{object-position:50% 58%}
+@media (min-aspect-ratio: 3/2){.foot .bgimg img{object-position:50% 49%}}   /* wide screens see a thinner band: keep the initials in it */
+.foot .bgimg::after{background:linear-gradient(180deg,rgba(18,20,12,0),rgba(18,20,12,.06) 45%,rgba(18,20,12,.5) 74%,rgba(18,20,12,.8))}
 .foot .label{color:var(--cream)}
 .foot-small{font:italic 400 18px/1.4 var(--body);margin-top:10px;opacity:.9}
 
@@ -707,7 +705,7 @@ html.veiled .veil{display:block}
     <div class="hero-bg" data-m="develop" style="--d:0ms">
       <div class="dev slides" id="slides" role="group" aria-label="Photographs of Amy and Bobby">
         <img class="slide on" src="../assets/beach-twirl.jpg" width="1333" height="2000" alt="Amy twirling under Bobby's raised hand on the beach at dusk" decoding="async" fetchpriority="high" style="--pos:50% 48%">
-        <img class="slide" src="../assets/beach-lift.jpg" width="1333" height="2000" alt="Bobby lifting Amy on the sand, her foot kicked up behind her" decoding="async" fetchpriority="low" aria-hidden="true" style="--pos:46% 46%">
+        <img class="slide" src="../assets/beach-dance.jpg" width="1333" height="2000" alt="Bobby twirling a smiling Amy at the water's edge at sunset" decoding="async" fetchpriority="low" aria-hidden="true" style="--pos:50% 52%">
         <img class="slide" src="../assets/beach-embrace.jpg" width="1333" height="2000" alt="Amy with her arms around Bobby's neck by the water" decoding="async" fetchpriority="low" aria-hidden="true" style="--pos:48% 50%">
         <img class="slide" src="../assets/beach-swing.jpg" width="1333" height="2000" alt="Bobby swinging Amy up into his arms at the water's edge" decoding="async" fetchpriority="low" aria-hidden="true" style="--pos:50% 44%">
       </div>
@@ -736,10 +734,11 @@ html.veiled .veil{display:block}
   <div class="fl-layer fl-ribbon" data-depth="-.5" aria-hidden="true"><svg viewBox="-12 -6 324 146" data-m="up" style="--d:500ms"><path d="M303.2,17.5 L300.1,16.8 L297.0,16.3 L293.9,15.8 L290.8,15.5 L287.8,15.4 L284.8,15.3 L281.8,15.4 L278.9,15.6 L276.0,15.9 L273.2,16.3 L270.4,16.8 L267.6,17.4 L264.9,18.1 L262.2,18.9 L259.6,19.8 L257.0,20.7 L254.4,21.7 L251.9,22.8 L249.5,24.0 L247.1,25.2 L244.7,26.5 L242.3,27.8 L240.0,29.1 L237.7,30.6 L235.5,32.0 L233.3,33.5 L231.1,35.0 L228.9,36.6 L226.8,38.1 L224.6,39.7 L222.5,41.4 L220.4,43.0 L218.4,44.6 L216.3,46.3 L214.3,48.0 L212.3,49.7 L210.2,51.3 L208.2,53.0 L206.2,54.7 L204.3,56.4 L202.3,58.1 L200.3,59.7 L198.3,61.4 L196.3,63.0 L194.3,64.6 L192.4,66.2 L190.4,67.8 L188.4,69.3 L186.4,70.8 L184.4,72.3 L182.4,73.8 L180.3,75.2 L178.3,76.6 L176.3,77.9 L174.2,79.2 L172.1,80.5 L170.0,81.7 L167.9,82.8 L165.7,83.9 L163.6,85.0 L161.4,85.9 L159.1,86.9 L156.9,87.7 L154.6,88.5 L152.2,89.2 L149.9,89.9 L147.4,90.2 L145.0,90.1 L142.5,90.0 L140.0,89.8 L137.5,89.5 L135.1,89.2 L132.7,88.9 L130.3,88.5 L128.1,88.0 L125.8,87.5 L123.7,87.0 L121.5,86.4 L119.5,85.8 L117.4,85.2 L115.4,84.6 L113.5,83.9 L111.5,83.2 L109.7,82.5 L107.8,81.8 L106.0,81.0 L104.2,80.3 L102.5,79.5 L100.7,78.7 L99.0,77.9 L97.3,77.1 L95.7,76.3 L94.0,75.5 L92.4,74.7 L90.8,73.9 L89.2,73.1 L87.6,72.3 L86.0,71.5 L84.4,70.7 L82.8,69.9 L81.2,69.1 L79.6,68.3 L78.0,67.6 L76.4,66.8 L74.8,66.1 L73.2,65.4 L71.6,64.7 L69.9,64.1 L68.3,63.5 L66.6,62.9 L64.8,62.3 L63.1,61.8 L61.3,61.3 L59.6,60.9 L57.7,60.5 L55.9,60.2 L54.0,59.9 L52.1,59.7 L50.2,59.6 L48.2,59.5 L46.2,59.5 L44.2,59.6 L42.2,59.7 L40.1,60.0 L38.1,60.3 L36.0,60.7 L33.9,61.2 L31.8,61.8 L29.7,62.4 L27.5,63.2 L25.4,64.0 L23.3,65.0 L21.1,66.0 L19.0,67.1 L16.8,68.3 L14.7,69.6 L12.5,71.0 L10.4,72.5 L8.2,74.1 L6.0,75.8 L22.0,96.2 L23.7,94.9 L25.4,93.7 L27.0,92.6 L28.6,91.5 L30.1,90.5 L31.6,89.6 L33.0,88.8 L34.4,88.1 L35.8,87.4 L37.1,86.8 L38.4,86.2 L39.6,85.7 L40.8,85.3 L42.0,84.9 L43.2,84.6 L44.4,84.2 L45.5,84.0 L46.7,83.7 L47.8,83.5 L49.0,83.4 L50.2,83.3 L51.3,83.2 L52.5,83.1 L53.7,83.1 L55.0,83.1 L56.2,83.1 L57.5,83.2 L58.8,83.3 L60.1,83.4 L61.5,83.6 L62.8,83.8 L64.3,84.0 L65.7,84.3 L67.2,84.6 L68.7,84.9 L70.2,85.2 L71.7,85.6 L73.3,85.9 L75.0,86.3 L76.6,86.7 L78.3,87.1 L80.0,87.6 L81.7,88.0 L83.5,88.5 L85.2,88.9 L87.1,89.3 L88.9,89.8 L90.8,90.2 L92.7,90.7 L94.6,91.1 L96.6,91.5 L98.6,91.9 L100.6,92.3 L102.7,92.7 L104.8,93.0 L106.9,93.3 L109.0,93.6 L111.2,93.9 L113.4,94.1 L115.7,94.3 L117.9,94.5 L120.3,94.6 L122.6,94.7 L125.0,94.8 L127.4,94.8 L129.8,94.8 L132.3,94.7 L134.8,94.6 L137.4,94.4 L140.0,94.2 L142.6,93.9 L145.2,93.5 L147.8,93.0 L150.3,92.7 L152.8,92.5 L155.4,92.3 L157.9,91.9 L160.4,91.5 L162.9,91.0 L165.4,90.5 L167.9,89.9 L170.4,89.2 L172.9,88.4 L175.4,87.6 L177.8,86.7 L180.2,85.7 L182.7,84.7 L185.1,83.7 L187.5,82.6 L189.8,81.5 L192.2,80.3 L194.6,79.1 L196.9,77.9 L199.3,76.6 L201.6,75.4 L203.9,74.1 L206.2,72.8 L208.5,71.4 L210.8,70.1 L213.0,68.7 L215.3,67.4 L217.5,66.0 L219.8,64.7 L222.0,63.3 L224.2,62.0 L226.4,60.7 L228.6,59.4 L230.8,58.1 L233.0,56.9 L235.1,55.6 L237.3,54.4 L239.4,53.3 L241.6,52.1 L243.7,51.0 L245.8,50.0 L247.9,49.0 L250.0,48.0 L252.1,47.1 L254.2,46.2 L256.3,45.4 L258.3,44.6 L260.4,43.9 L262.4,43.3 L264.4,42.7 L266.4,42.2 L268.4,41.7 L270.4,41.3 L272.4,41.0 L274.4,40.7 L276.4,40.5 L278.3,40.4 L280.3,40.3 L282.3,40.3 L284.3,40.4 L286.3,40.5 L288.4,40.8 L290.4,41.1 L292.5,41.4 L294.6,41.9 L296.8,42.5 Z" fill="rgba(80,40,45,.12)" transform="translate(2 5)"/><path d="M6.0,75.8 L-7.4,86.2 L7.7,90.9 L8.6,106.7 L22.0,96.2Z" fill="rgba(80,40,45,.12)" transform="translate(2 5)"/><path d="M303.2,17.5 L300.1,16.8 L294.6,41.9 L296.8,42.5Z" fill="#EACACD" stroke="#EACACD" stroke-width=".7"/><path d="M300.1,16.8 L297.0,16.3 L292.5,41.4 L294.6,41.9Z" fill="#EAC9CD" stroke="#EAC9CD" stroke-width=".7"/><path d="M297.0,16.3 L293.9,15.8 L290.4,41.1 L292.5,41.4Z" fill="#EAC9CC" stroke="#EAC9CC" stroke-width=".7"/><path d="M293.9,15.8 L290.8,15.5 L288.4,40.8 L290.4,41.1Z" fill="#EAC9CC" stroke="#EAC9CC" stroke-width=".7"/><path d="M290.8,15.5 L287.8,15.4 L286.3,40.5 L288.4,40.8Z" fill="#E9C9CC" stroke="#E9C9CC" stroke-width=".7"/><path d="M287.8,15.4 L284.8,15.3 L284.3,40.4 L286.3,40.5Z" fill="#E9C9CC" stroke="#E9C9CC" stroke-width=".7"/><path d="M284.8,15.3 L281.8,15.4 L282.3,40.3 L284.3,40.4Z" fill="#E9C9CC" stroke="#E9C9CC" stroke-width=".7"/><path d="M281.8,15.4 L278.9,15.6 L280.3,40.3 L282.3,40.3Z" fill="#E9C8CC" stroke="#E9C8CC" stroke-width=".7"/><path d="M278.9,15.6 L276.0,15.9 L278.3,40.4 L280.3,40.3Z" fill="#E9C8CB" stroke="#E9C8CB" stroke-width=".7"/><path d="M276.0,15.9 L273.2,16.3 L276.4,40.5 L278.3,40.4Z" fill="#E9C8CB" stroke="#E9C8CB" stroke-width=".7"/><path d="M273.2,16.3 L270.4,16.8 L274.4,40.7 L276.4,40.5Z" fill="#E9C8CB" stroke="#E9C8CB" stroke-width=".7"/><path d="M270.4,16.8 L267.6,17.4 L272.4,41.0 L274.4,40.7Z" fill="#E8C7CB" stroke="#E8C7CB" stroke-width=".7"/><path d="M267.6,17.4 L264.9,18.1 L270.4,41.3 L272.4,41.0Z" fill="#E8C7CA" stroke="#E8C7CA" stroke-width=".7"/><path d="M264.9,18.1 L262.2,18.9 L268.4,41.7 L270.4,41.3Z" fill="#E8C7CA" stroke="#E8C7CA" stroke-width=".7"/><path d="M262.2,18.9 L259.6,19.8 L266.4,42.2 L268.4,41.7Z" fill="#E8C6CA" stroke="#E8C6CA" stroke-width=".7"/><path d="M259.6,19.8 L257.0,20.7 L264.4,42.7 L266.4,42.2Z" fill="#E8C6C9" stroke="#E8C6C9" stroke-width=".7"/><path d="M257.0,20.7 L254.4,21.7 L262.4,43.3 L264.4,42.7Z" fill="#E7C6C9" stroke="#E7C6C9" stroke-width=".7"/><path d="M254.4,21.7 L251.9,22.8 L260.4,43.9 L262.4,43.3Z" fill="#E7C5C9" stroke="#E7C5C9" stroke-width=".7"/><path d="M251.9,22.8 L249.5,24.0 L258.3,44.6 L260.4,43.9Z" fill="#E7C5C8" stroke="#E7C5C8" stroke-width=".7"/><path d="M249.5,24.0 L247.1,25.2 L256.3,45.4 L258.3,44.6Z" fill="#E7C4C8" stroke="#E7C4C8" stroke-width=".7"/><path d="M247.1,25.2 L244.7,26.5 L254.2,46.2 L256.3,45.4Z" fill="#E6C4C8" stroke="#E6C4C8" stroke-width=".7"/><path d="M244.7,26.5 L242.3,27.8 L252.1,47.1 L254.2,46.2Z" fill="#E6C4C7" stroke="#E6C4C7" stroke-width=".7"/><path d="M242.3,27.8 L240.0,29.1 L250.0,48.0 L252.1,47.1Z" fill="#E6C3C7" stroke="#E6C3C7" stroke-width=".7"/><path d="M240.0,29.1 L237.7,30.6 L247.9,49.0 L250.0,48.0Z" fill="#E6C3C6" stroke="#E6C3C6" stroke-width=".7"/><path d="M237.7,30.6 L235.5,32.0 L245.8,50.0 L247.9,49.0Z" fill="#E5C2C6" stroke="#E5C2C6" stroke-width=".7"/><path d="M235.5,32.0 L233.3,33.5 L243.7,51.0 L245.8,50.0Z" fill="#E5C1C5" stroke="#E5C1C5" stroke-width=".7"/><path d="M233.3,33.5 L231.1,35.0 L241.6,52.1 L243.7,51.0Z" fill="#E5C1C5" stroke="#E5C1C5" stroke-width=".7"/><path d="M231.1,35.0 L228.9,36.6 L239.4,53.3 L241.6,52.1Z" fill="#E4C0C4" stroke="#E4C0C4" stroke-width=".7"/><path d="M228.9,36.6 L226.8,38.1 L237.3,54.4 L239.4,53.3Z" fill="#E4C0C4" stroke="#E4C0C4" stroke-width=".7"/><path d="M226.8,38.1 L224.6,39.7 L235.1,55.6 L237.3,54.4Z" fill="#E4BFC3" stroke="#E4BFC3" stroke-width=".7"/><path d="M224.6,39.7 L222.5,41.4 L233.0,56.9 L235.1,55.6Z" fill="#E3BFC3" stroke="#E3BFC3" stroke-width=".7"/><path d="M222.5,41.4 L220.4,43.0 L230.8,58.1 L233.0,56.9Z" fill="#E3BEC2" stroke="#E3BEC2" stroke-width=".7"/><path d="M220.4,43.0 L218.4,44.6 L228.6,59.4 L230.8,58.1Z" fill="#E3BDC2" stroke="#E3BDC2" stroke-width=".7"/><path d="M218.4,44.6 L216.3,46.3 L226.4,60.7 L228.6,59.4Z" fill="#E2BDC1" stroke="#E2BDC1" stroke-width=".7"/><path d="M216.3,46.3 L214.3,48.0 L224.2,62.0 L226.4,60.7Z" fill="#E2BCC1" stroke="#E2BCC1" stroke-width=".7"/><path d="M214.3,48.0 L212.3,49.7 L222.0,63.3 L224.2,62.0Z" fill="#E1BBC0" stroke="#E1BBC0" stroke-width=".7"/><path d="M212.3,49.7 L210.2,51.3 L219.8,64.7 L222.0,63.3Z" fill="#E1BABF" stroke="#E1BABF" stroke-width=".7"/><path d="M210.2,51.3 L208.2,53.0 L217.5,66.0 L219.8,64.7Z" fill="#E0BABF" stroke="#E0BABF" stroke-width=".7"/><path d="M208.2,53.0 L206.2,54.7 L215.3,67.4 L217.5,66.0Z" fill="#E0B9BE" stroke="#E0B9BE" stroke-width=".7"/><path d="M206.2,54.7 L204.3,56.4 L213.0,68.7 L215.3,67.4Z" fill="#E0B8BD" stroke="#E0B8BD" stroke-width=".7"/><path d="M204.3,56.4 L202.3,58.1 L210.8,70.1 L213.0,68.7Z" fill="#DFB7BC" stroke="#DFB7BC" stroke-width=".7"/><path d="M202.3,58.1 L200.3,59.7 L208.5,71.4 L210.8,70.1Z" fill="#DFB6BC" stroke="#DFB6BC" stroke-width=".7"/><path d="M200.3,59.7 L198.3,61.4 L206.2,72.8 L208.5,71.4Z" fill="#DEB6BB" stroke="#DEB6BB" stroke-width=".7"/><path d="M198.3,61.4 L196.3,63.0 L203.9,74.1 L206.2,72.8Z" fill="#DEB5BA" stroke="#DEB5BA" stroke-width=".7"/><path d="M196.3,63.0 L194.3,64.6 L201.6,75.4 L203.9,74.1Z" fill="#DDB4B9" stroke="#DDB4B9" stroke-width=".7"/><path d="M194.3,64.6 L192.4,66.2 L199.3,76.6 L201.6,75.4Z" fill="#DCB3B9" stroke="#DCB3B9" stroke-width=".7"/><path d="M192.4,66.2 L190.4,67.8 L196.9,77.9 L199.3,76.6Z" fill="#DCB2B8" stroke="#DCB2B8" stroke-width=".7"/><path d="M190.4,67.8 L188.4,69.3 L194.6,79.1 L196.9,77.9Z" fill="#DBB1B7" stroke="#DBB1B7" stroke-width=".7"/><path d="M188.4,69.3 L186.4,70.8 L192.2,80.3 L194.6,79.1Z" fill="#DBB0B6" stroke="#DBB0B6" stroke-width=".7"/><path d="M186.4,70.8 L184.4,72.3 L189.8,81.5 L192.2,80.3Z" fill="#DAAFB5" stroke="#DAAFB5" stroke-width=".7"/><path d="M184.4,72.3 L182.4,73.8 L187.5,82.6 L189.8,81.5Z" fill="#D9AEB4" stroke="#D9AEB4" stroke-width=".7"/><path d="M182.4,73.8 L180.3,75.2 L185.1,83.7 L187.5,82.6Z" fill="#D9ADB3" stroke="#D9ADB3" stroke-width=".7"/><path d="M180.3,75.2 L178.3,76.6 L182.7,84.7 L185.1,83.7Z" fill="#D8ABB2" stroke="#D8ABB2" stroke-width=".7"/><path d="M178.3,76.6 L176.3,77.9 L180.2,85.7 L182.7,84.7Z" fill="#D7AAB1" stroke="#D7AAB1" stroke-width=".7"/><path d="M176.3,77.9 L174.2,79.2 L177.8,86.7 L180.2,85.7Z" fill="#D7A9B0" stroke="#D7A9B0" stroke-width=".7"/><path d="M174.2,79.2 L172.1,80.5 L175.4,87.6 L177.8,86.7Z" fill="#D6A8AF" stroke="#D6A8AF" stroke-width=".7"/><path d="M172.1,80.5 L170.0,81.7 L172.9,88.4 L175.4,87.6Z" fill="#D5A6AD" stroke="#D5A6AD" stroke-width=".7"/><path d="M170.0,81.7 L167.9,82.8 L170.4,89.2 L172.9,88.4Z" fill="#D4A5AC" stroke="#D4A5AC" stroke-width=".7"/><path d="M167.9,82.8 L165.7,83.9 L167.9,89.9 L170.4,89.2Z" fill="#D4A3AB" stroke="#D4A3AB" stroke-width=".7"/><path d="M165.7,83.9 L163.6,85.0 L165.4,90.5 L167.9,89.9Z" fill="#D3A2AA" stroke="#D3A2AA" stroke-width=".7"/><path d="M163.6,85.0 L161.4,85.9 L162.9,91.0 L165.4,90.5Z" fill="#D2A0A8" stroke="#D2A0A8" stroke-width=".7"/><path d="M161.4,85.9 L159.1,86.9 L160.4,91.5 L162.9,91.0Z" fill="#D19FA7" stroke="#D19FA7" stroke-width=".7"/><path d="M159.1,86.9 L156.9,87.7 L157.9,91.9 L160.4,91.5Z" fill="#D09DA5" stroke="#D09DA5" stroke-width=".7"/><path d="M156.9,87.7 L154.6,88.5 L155.4,92.3 L157.9,91.9Z" fill="#CE9BA3" stroke="#CE9BA3" stroke-width=".7"/><path d="M154.6,88.5 L152.2,89.2 L152.8,92.5 L155.4,92.3Z" fill="#CD98A1" stroke="#CD98A1" stroke-width=".7"/><path d="M152.2,89.2 L149.9,89.9 L150.3,92.7 L152.8,92.5Z" fill="#CB969F" stroke="#CB969F" stroke-width=".7"/><path d="M149.9,89.9 L147.4,90.2 L147.8,93.0 L150.3,92.7Z" fill="#C9929B" stroke="#C9929B" stroke-width=".7"/><path d="M147.4,90.2 L145.0,90.1 L145.2,93.5 L147.8,93.0Z" fill="#B47B86" stroke="#B47B86" stroke-width=".7"/><path d="M145.0,90.1 L142.5,90.0 L142.6,93.9 L145.2,93.5Z" fill="#B67D89" stroke="#B67D89" stroke-width=".7"/><path d="M142.5,90.0 L140.0,89.8 L140.0,94.2 L142.6,93.9Z" fill="#B87F8A" stroke="#B87F8A" stroke-width=".7"/><path d="M140.0,89.8 L137.5,89.5 L137.4,94.4 L140.0,94.2Z" fill="#B9808C" stroke="#B9808C" stroke-width=".7"/><path d="M137.5,89.5 L135.1,89.2 L134.8,94.6 L137.4,94.4Z" fill="#BA828D" stroke="#BA828D" stroke-width=".7"/><path d="M135.1,89.2 L132.7,88.9 L132.3,94.7 L134.8,94.6Z" fill="#BB838E" stroke="#BB838E" stroke-width=".7"/><path d="M132.7,88.9 L130.3,88.5 L129.8,94.8 L132.3,94.7Z" fill="#BC848F" stroke="#BC848F" stroke-width=".7"/><path d="M130.3,88.5 L128.1,88.0 L127.4,94.8 L129.8,94.8Z" fill="#BD8590" stroke="#BD8590" stroke-width=".7"/><path d="M128.1,88.0 L125.8,87.5 L125.0,94.8 L127.4,94.8Z" fill="#BD8691" stroke="#BD8691" stroke-width=".7"/><path d="M125.8,87.5 L123.7,87.0 L122.6,94.7 L125.0,94.8Z" fill="#BE8792" stroke="#BE8792" stroke-width=".7"/><path d="M123.7,87.0 L121.5,86.4 L120.3,94.6 L122.6,94.7Z" fill="#BF8893" stroke="#BF8893" stroke-width=".7"/><path d="M121.5,86.4 L119.5,85.8 L117.9,94.5 L120.3,94.6Z" fill="#C08994" stroke="#C08994" stroke-width=".7"/><path d="M119.5,85.8 L117.4,85.2 L115.7,94.3 L117.9,94.5Z" fill="#C08A95" stroke="#C08A95" stroke-width=".7"/><path d="M117.4,85.2 L115.4,84.6 L113.4,94.1 L115.7,94.3Z" fill="#C18B95" stroke="#C18B95" stroke-width=".7"/><path d="M115.4,84.6 L113.5,83.9 L111.2,93.9 L113.4,94.1Z" fill="#C28C96" stroke="#C28C96" stroke-width=".7"/><path d="M113.5,83.9 L111.5,83.2 L109.0,93.6 L111.2,93.9Z" fill="#C28C97" stroke="#C28C97" stroke-width=".7"/><path d="M111.5,83.2 L109.7,82.5 L106.9,93.3 L109.0,93.6Z" fill="#C38D98" stroke="#C38D98" stroke-width=".7"/><path d="M109.7,82.5 L107.8,81.8 L104.8,93.0 L106.9,93.3Z" fill="#C38E98" stroke="#C38E98" stroke-width=".7"/><path d="M107.8,81.8 L106.0,81.0 L102.7,92.7 L104.8,93.0Z" fill="#C48F99" stroke="#C48F99" stroke-width=".7"/><path d="M106.0,81.0 L104.2,80.3 L100.6,92.3 L102.7,92.7Z" fill="#C58F9A" stroke="#C58F9A" stroke-width=".7"/><path d="M104.2,80.3 L102.5,79.5 L98.6,91.9 L100.6,92.3Z" fill="#C5909A" stroke="#C5909A" stroke-width=".7"/><path d="M102.5,79.5 L100.7,78.7 L96.6,91.5 L98.6,91.9Z" fill="#C6919B" stroke="#C6919B" stroke-width=".7"/><path d="M100.7,78.7 L99.0,77.9 L94.6,91.1 L96.6,91.5Z" fill="#C6919B" stroke="#C6919B" stroke-width=".7"/><path d="M99.0,77.9 L97.3,77.1 L92.7,90.7 L94.6,91.1Z" fill="#C7929C" stroke="#C7929C" stroke-width=".7"/><path d="M97.3,77.1 L95.7,76.3 L90.8,90.2 L92.7,90.7Z" fill="#C7929C" stroke="#C7929C" stroke-width=".7"/><path d="M95.7,76.3 L94.0,75.5 L88.9,89.8 L90.8,90.2Z" fill="#C8939D" stroke="#C8939D" stroke-width=".7"/><path d="M94.0,75.5 L92.4,74.7 L87.1,89.3 L88.9,89.8Z" fill="#C8949D" stroke="#C8949D" stroke-width=".7"/><path d="M92.4,74.7 L90.8,73.9 L85.2,88.9 L87.1,89.3Z" fill="#C8949E" stroke="#C8949E" stroke-width=".7"/><path d="M90.8,73.9 L89.2,73.1 L83.5,88.5 L85.2,88.9Z" fill="#C9959E" stroke="#C9959E" stroke-width=".7"/><path d="M89.2,73.1 L87.6,72.3 L81.7,88.0 L83.5,88.5Z" fill="#C9959F" stroke="#C9959F" stroke-width=".7"/><path d="M87.6,72.3 L86.0,71.5 L80.0,87.6 L81.7,88.0Z" fill="#CA969F" stroke="#CA969F" stroke-width=".7"/><path d="M86.0,71.5 L84.4,70.7 L78.3,87.1 L80.0,87.6Z" fill="#CA96A0" stroke="#CA96A0" stroke-width=".7"/><path d="M84.4,70.7 L82.8,69.9 L76.6,86.7 L78.3,87.1Z" fill="#CA97A0" stroke="#CA97A0" stroke-width=".7"/><path d="M82.8,69.9 L81.2,69.1 L75.0,86.3 L76.6,86.7Z" fill="#CB97A1" stroke="#CB97A1" stroke-width=".7"/><path d="M81.2,69.1 L79.6,68.3 L73.3,85.9 L75.0,86.3Z" fill="#CB98A1" stroke="#CB98A1" stroke-width=".7"/><path d="M79.6,68.3 L78.0,67.6 L71.7,85.6 L73.3,85.9Z" fill="#CC98A2" stroke="#CC98A2" stroke-width=".7"/><path d="M78.0,67.6 L76.4,66.8 L70.2,85.2 L71.7,85.6Z" fill="#CC98A2" stroke="#CC98A2" stroke-width=".7"/><path d="M76.4,66.8 L74.8,66.1 L68.7,84.9 L70.2,85.2Z" fill="#CC99A2" stroke="#CC99A2" stroke-width=".7"/><path d="M74.8,66.1 L73.2,65.4 L67.2,84.6 L68.7,84.9Z" fill="#CD99A3" stroke="#CD99A3" stroke-width=".7"/><path d="M73.2,65.4 L71.6,64.7 L65.7,84.3 L67.2,84.6Z" fill="#CD9AA3" stroke="#CD9AA3" stroke-width=".7"/><path d="M71.6,64.7 L69.9,64.1 L64.3,84.0 L65.7,84.3Z" fill="#CD9AA3" stroke="#CD9AA3" stroke-width=".7"/><path d="M69.9,64.1 L68.3,63.5 L62.8,83.8 L64.3,84.0Z" fill="#CD9AA4" stroke="#CD9AA4" stroke-width=".7"/><path d="M68.3,63.5 L66.6,62.9 L61.5,83.6 L62.8,83.8Z" fill="#CE9BA4" stroke="#CE9BA4" stroke-width=".7"/><path d="M66.6,62.9 L64.8,62.3 L60.1,83.4 L61.5,83.6Z" fill="#CE9BA4" stroke="#CE9BA4" stroke-width=".7"/><path d="M64.8,62.3 L63.1,61.8 L58.8,83.3 L60.1,83.4Z" fill="#CE9BA5" stroke="#CE9BA5" stroke-width=".7"/><path d="M63.1,61.8 L61.3,61.3 L57.5,83.2 L58.8,83.3Z" fill="#CF9CA5" stroke="#CF9CA5" stroke-width=".7"/><path d="M61.3,61.3 L59.6,60.9 L56.2,83.1 L57.5,83.2Z" fill="#CF9CA5" stroke="#CF9CA5" stroke-width=".7"/><path d="M59.6,60.9 L57.7,60.5 L55.0,83.1 L56.2,83.1Z" fill="#CF9CA6" stroke="#CF9CA6" stroke-width=".7"/><path d="M57.7,60.5 L55.9,60.2 L53.7,83.1 L55.0,83.1Z" fill="#CF9DA6" stroke="#CF9DA6" stroke-width=".7"/><path d="M55.9,60.2 L54.0,59.9 L52.5,83.1 L53.7,83.1Z" fill="#CF9DA6" stroke="#CF9DA6" stroke-width=".7"/><path d="M54.0,59.9 L52.1,59.7 L51.3,83.2 L52.5,83.1Z" fill="#D09DA6" stroke="#D09DA6" stroke-width=".7"/><path d="M52.1,59.7 L50.2,59.6 L50.2,83.3 L51.3,83.2Z" fill="#D09DA7" stroke="#D09DA7" stroke-width=".7"/><path d="M50.2,59.6 L48.2,59.5 L49.0,83.4 L50.2,83.3Z" fill="#D09EA7" stroke="#D09EA7" stroke-width=".7"/><path d="M48.2,59.5 L46.2,59.5 L47.8,83.5 L49.0,83.4Z" fill="#D09EA7" stroke="#D09EA7" stroke-width=".7"/><path d="M46.2,59.5 L44.2,59.6 L46.7,83.7 L47.8,83.5Z" fill="#D09EA7" stroke="#D09EA7" stroke-width=".7"/><path d="M44.2,59.6 L42.2,59.7 L45.5,84.0 L46.7,83.7Z" fill="#D19EA7" stroke="#D19EA7" stroke-width=".7"/><path d="M42.2,59.7 L40.1,60.0 L44.4,84.2 L45.5,84.0Z" fill="#D19EA8" stroke="#D19EA8" stroke-width=".7"/><path d="M40.1,60.0 L38.1,60.3 L43.2,84.6 L44.4,84.2Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M38.1,60.3 L36.0,60.7 L42.0,84.9 L43.2,84.6Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M36.0,60.7 L33.9,61.2 L40.8,85.3 L42.0,84.9Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M33.9,61.2 L31.8,61.8 L39.6,85.7 L40.8,85.3Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M31.8,61.8 L29.7,62.4 L38.4,86.2 L39.6,85.7Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M29.7,62.4 L27.5,63.2 L37.1,86.8 L38.4,86.2Z" fill="#D19FA8" stroke="#D19FA8" stroke-width=".7"/><path d="M27.5,63.2 L25.4,64.0 L35.8,87.4 L37.1,86.8Z" fill="#D29FA8" stroke="#D29FA8" stroke-width=".7"/><path d="M25.4,64.0 L23.3,65.0 L34.4,88.1 L35.8,87.4Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M23.3,65.0 L21.1,66.0 L33.0,88.8 L34.4,88.1Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M21.1,66.0 L19.0,67.1 L31.6,89.6 L33.0,88.8Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M19.0,67.1 L16.8,68.3 L30.1,90.5 L31.6,89.6Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M16.8,68.3 L14.7,69.6 L28.6,91.5 L30.1,90.5Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M14.7,69.6 L12.5,71.0 L27.0,92.6 L28.6,91.5Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M12.5,71.0 L10.4,72.5 L25.4,93.7 L27.0,92.6Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M10.4,72.5 L8.2,74.1 L23.7,94.9 L25.4,93.7Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M8.2,74.1 L6.0,75.8 L22.0,96.2 L23.7,94.9Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M6.0,75.8 L-7.4,86.2 L7.7,90.9 L8.6,106.7 L22.0,96.2Z" fill="#D2A0A9" stroke="#D2A0A9" stroke-width=".7"/><path d="M295.7,23.6 L292.9,23.1" stroke="rgba(255,255,255,0.49)" stroke-width="1.5" stroke-linecap="butt"/><path d="M292.9,23.1 L290.1,22.8" stroke="rgba(255,255,255,0.49)" stroke-width="1.5" stroke-linecap="butt"/><path d="M290.1,22.8 L287.4,22.7" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" stroke-linecap="butt"/><path d="M287.4,22.7 L284.7,22.6" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" stroke-linecap="butt"/><path d="M284.7,22.6 L282.0,22.6" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" stroke-linecap="butt"/><path d="M282.0,22.6 L279.3,22.7" stroke="rgba(255,255,255,0.47)" stroke-width="1.5" stroke-linecap="butt"/><path d="M279.3,22.7 L276.7,23.0" stroke="rgba(255,255,255,0.47)" stroke-width="1.5" stroke-linecap="butt"/><path d="M276.7,23.0 L274.1,23.3" stroke="rgba(255,255,255,0.47)" stroke-width="1.5" stroke-linecap="butt"/><path d="M274.1,23.3 L271.5,23.7" stroke="rgba(255,255,255,0.46)" stroke-width="1.5" stroke-linecap="butt"/><path d="M271.5,23.7 L269.0,24.2" stroke="rgba(255,255,255,0.46)" stroke-width="1.5" stroke-linecap="butt"/><path d="M269.0,24.2 L266.5,24.8" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="butt"/><path d="M266.5,24.8 L264.0,25.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="butt"/><path d="M264.0,25.5 L261.6,26.3" stroke="rgba(255,255,255,0.44)" stroke-width="1.5" stroke-linecap="butt"/><path d="M261.6,26.3 L259.1,27.1" stroke="rgba(255,255,255,0.44)" stroke-width="1.5" stroke-linecap="butt"/><path d="M259.1,27.1 L256.8,28.0" stroke="rgba(255,255,255,0.43)" stroke-width="1.5" stroke-linecap="butt"/><path d="M256.8,28.0 L254.4,28.9" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-linecap="butt"/><path d="M254.4,28.9 L252.0,30.0" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-linecap="butt"/><path d="M252.0,30.0 L249.7,31.0" stroke="rgba(255,255,255,0.41)" stroke-width="1.5" stroke-linecap="butt"/><path d="M249.7,31.0 L247.4,32.2" stroke="rgba(255,255,255,0.40)" stroke-width="1.5" stroke-linecap="butt"/><path d="M247.4,32.2 L245.2,33.4" stroke="rgba(255,255,255,0.40)" stroke-width="1.5" stroke-linecap="butt"/><path d="M245.2,33.4 L242.9,34.6" stroke="rgba(255,255,255,0.39)" stroke-width="1.5" stroke-linecap="butt"/><path d="M242.9,34.6 L240.7,35.9" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" stroke-linecap="butt"/><path d="M240.7,35.9 L238.5,37.2" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" stroke-linecap="butt"/><path d="M238.5,37.2 L236.3,38.6" stroke="rgba(255,255,255,0.37)" stroke-width="1.5" stroke-linecap="butt"/><path d="M236.3,38.6 L234.1,40.0" stroke="rgba(255,255,255,0.36)" stroke-width="1.5" stroke-linecap="butt"/><path d="M234.1,40.0 L232.0,41.4" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="butt"/><path d="M232.0,41.4 L229.8,42.9" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" stroke-linecap="butt"/><path d="M229.8,42.9 L227.7,44.3" stroke="rgba(255,255,255,0.34)" stroke-width="1.5" stroke-linecap="butt"/><path d="M227.7,44.3 L225.6,45.9" stroke="rgba(255,255,255,0.33)" stroke-width="1.5" stroke-linecap="butt"/><path d="M225.6,45.9 L223.4,47.4" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-linecap="butt"/><path d="M223.4,47.4 L221.3,48.9" stroke="rgba(255,255,255,0.31)" stroke-width="1.5" stroke-linecap="butt"/><path d="M221.3,48.9 L219.3,50.5" stroke="rgba(255,255,255,0.30)" stroke-width="1.5" stroke-linecap="butt"/><path d="M219.3,50.5 L217.2,52.1" stroke="rgba(255,255,255,0.29)" stroke-width="1.5" stroke-linecap="butt"/><path d="M217.2,52.1 L215.1,53.6" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linecap="butt"/><path d="M215.1,53.6 L213.0,55.2" stroke="rgba(255,255,255,0.27)" stroke-width="1.5" stroke-linecap="butt"/><path d="M213.0,55.2 L210.9,56.8" stroke="rgba(255,255,255,0.27)" stroke-width="1.5" stroke-linecap="butt"/><path d="M210.9,56.8 L208.9,58.4" stroke="rgba(255,255,255,0.26)" stroke-width="1.5" stroke-linecap="butt"/><path d="M208.9,58.4 L206.8,60.0" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-linecap="butt"/><path d="M206.8,60.0 L204.7,61.5" stroke="rgba(255,255,255,0.24)" stroke-width="1.5" stroke-linecap="butt"/><path d="M204.7,61.5 L202.7,63.1" stroke="rgba(255,255,255,0.23)" stroke-width="1.5" stroke-linecap="butt"/><path d="M202.7,63.1 L200.6,64.7" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="butt"/><path d="M200.6,64.7 L198.5,66.2" stroke="rgba(255,255,255,0.21)" stroke-width="1.5" stroke-linecap="butt"/><path d="M198.5,66.2 L196.4,67.7" stroke="rgba(255,255,255,0.20)" stroke-width="1.5" stroke-linecap="butt"/><path d="M196.4,67.7 L194.4,69.2" stroke="rgba(255,255,255,0.19)" stroke-width="1.5" stroke-linecap="butt"/><path d="M194.4,69.2 L192.3,70.7" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-linecap="butt"/><path d="M192.3,70.7 L190.2,72.2" stroke="rgba(255,255,255,0.17)" stroke-width="1.5" stroke-linecap="butt"/><path d="M190.2,72.2 L188.1,73.6" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" stroke-linecap="butt"/><path d="M188.1,73.6 L186.0,75.0" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="butt"/><path d="M186.0,75.0 L183.8,76.3" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" stroke-linecap="butt"/><path d="M183.8,76.3 L181.7,77.7" stroke="rgba(255,255,255,0.13)" stroke-width="1.5" stroke-linecap="butt"/><path d="M181.7,77.7 L179.6,78.9" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-linecap="butt"/><path d="M179.6,78.9 L177.4,80.2" stroke="rgba(255,255,255,0.11)" stroke-width="1.5" stroke-linecap="butt"/><path d="M177.4,80.2 L175.2,81.4" stroke="rgba(255,255,255,0.10)" stroke-width="1.5" stroke-linecap="butt"/><path d="M175.2,81.4 L173.0,82.5" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-linecap="butt"/><path d="M173.0,82.5 L170.8,83.6" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-linecap="butt"/><path d="M170.8,83.6 L168.6,84.7" stroke="rgba(255,255,255,0.07)" stroke-width="1.5" stroke-linecap="butt"/><path d="M168.6,84.7 L166.4,85.6" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-linecap="butt"/><path d="M166.4,85.6 L164.1,86.6" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-linecap="butt"/><path d="M164.1,86.6 L161.8,87.4" stroke="rgba(255,255,255,0.05)" stroke-width="1.5" stroke-linecap="butt"/></svg></div>
   <div class="invite-wrap" data-m="up">
     <div class="paper-card invite" id="invcard">
-      <!-- the border: a printed frame drawn by script to fit the card, and roses from Redoute's paintings over two of its corners -->
+      <!-- the border: a printed frame drawn by script to fit the card, a meadow of garden flowers growing up from its bottom edge and a spray trailing from each top corner -->
       <svg class="etch" aria-hidden="true"></svg>
-      <img class="posy tl" src="../assets/roses-top.webp" width="557" height="409" alt="" decoding="async" fetchpriority="low">
-      <img class="posy br" src="../assets/roses-bottom.webp" width="547" height="409" alt="" decoding="async" fetchpriority="low">
+      <img class="posy tl" src="../assets/flowers-top-left.webp" width="492" height="331" alt="" decoding="async" fetchpriority="low">
+      <img class="posy tr" src="../assets/flowers-top-right.webp" width="448" height="348" alt="" decoding="async" fetchpriority="low">
+      <img class="posy meadow" src="../assets/flowers-meadow.webp" width="1280" height="548" alt="" decoding="async" fetchpriority="low">
       <p class="inv-names" data-m="ink" style="--d:1100ms">Amy &amp; Bobby</p>
       <p class="inv-line" data-m="up" style="--d:1400ms">joyfully invite you to celebrate their wedding</p>
       <p class="inv-date" data-m="digits" style="--d:1550ms" aria-hidden="true"><span>03</span><span class="sep">·</span><span>07</span><span class="sep">·</span><span>2027</span></p>
@@ -757,9 +756,9 @@ html.veiled .veil{display:block}
   </div>
 </section>
 
-<!-- ═════════════ 3 · countdown, over the peonies ═════════════ -->
+<!-- ═════════════ 3 · countdown, over their photo by the sea ═════════════ -->
 <section class="sec dark" id="countdown" aria-labelledby="h-count">
-  <div class="bgimg" aria-hidden="true"><img src="../assets/floral-urn.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="bgimg" aria-hidden="true"><img src="../assets/beach-kiss.jpg" alt="" loading="lazy" decoding="async"></div>
   <div class="head">
     <p class="kicker" data-m="up">Counting down</p>
     <h2 class="title" id="h-count" data-m="up" style="--d:150ms">Until We Say I Do</h2>
@@ -783,7 +782,7 @@ html.veiled .veil{display:block}
     <h2 class="title" id="h-story" data-m="up" style="--d:150ms">Our Story</h2>
     <svg class="orn" data-m="up" style="--d:450ms" aria-hidden="true"><use href="#orn"/></svg>
   </div>
-  <!-- STORY: swap each .ph placeholder for <img src="../assets/story-…jpg" alt="…"> and replace the .todo text -->
+  <!-- STORY: swap each .ph placeholder for <img src="../assets/story-…jpg" alt="…"> -->
   <div class="story wrap">
     <article class="chap">
       <div class="pic" data-m="up">
@@ -796,7 +795,7 @@ html.veiled .veil{display:block}
         <p class="chap-no" data-m="up" style="--d:250ms">Chapter one</p>
         <h3 data-m="up" style="--d:350ms">How We Met</h3>
         <span class="kicker" data-m="up" style="--d:650ms">Once upon a time…</span>
-        <p class="body todo" data-m="up" style="--d:850ms">Amy will send the words for this one — where we met, and the moment we knew there was something there.</p>
+        <p class="body" data-m="up" style="--d:850ms">Amy had never been on Hinge and was always a little skeptical about it. But after her friends and family encouraged her to give it a try, she decided to join, and Bobby was her first Hinge date and the only guy she ever went out with from the app!</p>
       </div>
     </article>
     <article class="chap">
@@ -810,21 +809,21 @@ html.veiled .veil{display:block}
         <p class="chap-no" data-m="up" style="--d:250ms">Chapter two</p>
         <h3 data-m="up" style="--d:350ms">Our First Date</h3>
         <span class="kicker" data-m="up" style="--d:650ms">The first of many</span>
-        <p class="body todo" data-m="up" style="--d:850ms">Amy will send the words for this one — where we went, and what made it the first of many.</p>
+        <p class="body" data-m="up" style="--d:850ms">Since Amy had never been on a Hinge date before, her friends Cassie and Casey came along, but secretly sat at the bar keeping an eye on her, and Bobby had no idea! Amy was so nervous at brunch at Foxy Brown that she barely ate, and Bobby took her leftovers home. Foxy Brown has since closed, but it’ll always be part of our story.</p>
       </div>
     </article>
     <article class="chap">
       <div class="pic" data-m="up">
         <svg class="arch-line" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg>
         <div class="arch"><div class="par"><div class="rev">
-          <div class="ph"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><span>Photo to come</span></div>
+          <img src="../assets/story-proposal.jpg" width="1334" height="2000" alt="Bobby on one knee, proposing to Amy on the beach in Naples" loading="lazy" decoding="async">
         </div></div></div>
       </div>
       <div class="txt">
         <p class="chap-no" data-m="up" style="--d:250ms">Chapter three</p>
         <h3 data-m="up" style="--d:350ms">The Proposal</h3>
         <span class="kicker" data-m="up" style="--d:650ms">Naples</span>
-        <p class="body todo" data-m="up" style="--d:850ms">Amy will send the words for this one — the day Bobby asked in Naples.</p>
+        <p class="body" data-m="up" style="--d:850ms">Bobby planned a little summer getaway to Naples, and Amy didn’t think much of it, until he told her to get her nails done two days before the trip. He proposed on the beach outside the restaurant, with a photographer capturing the sunset and the moment. Amy was so nervous and excited afterward that she could barely eat dinner!</p>
       </div>
     </article>
   </div>
@@ -849,7 +848,7 @@ html.veiled .veil{display:block}
       <li style="--c:#748A4E"><time>6:00<small>PM</small></time><span class="pip" aria-hidden="true"></span>
         <span class="what"><span class="label">Dinner &amp; Dancing</span><span class="note">Let's celebrate</span></span></li>
       <li style="--c:#2B3124"><time>9:30<small>PM</small></time><span class="pip" aria-hidden="true"></span>
-        <span class="what"><span class="label">Last Dance</span><span class="note">Thank you for celebrating with us</span></span></li>
+        <span class="what"><span class="label">Reception Concludes</span><span class="note">Thank you for celebrating with us</span></span></li>
     </ol>
   </div>
 </section>
@@ -923,7 +922,7 @@ html.veiled .veil{display:block}
     <div class="paper-card cardlet" data-m="up" style="--d:140ms">
       <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M10 19V7h4.5a3.5 3.5 0 0 1 0 7H10"/></svg>
       <h3>Parking</h3>
-      <p data-c="parking">We're confirming parking details with the venue and will share them here soon.</p>
+      <p data-c="parking">There’s plenty of paid parking within a two-block radius of the venue.</p>
     </div>
   </div>
 </section>
@@ -979,14 +978,14 @@ html.veiled .veil{display:block}
     <p class="kicker" data-m="up">Will you join us?</p>
     <h2 class="title" id="h-rsvp" data-m="up" style="--d:150ms">Confirm Attendance</h2>
     <svg class="orn" data-m="up" style="--d:400ms" aria-hidden="true"><use href="#orn"/></svg>
-    <p class="lead" data-m="up" style="--d:500ms">Please reply for everyone named on your invitation.</p>
+    <p class="lead" data-m="up" style="--d:500ms">Please reply for yourself, and for your plus one if you're bringing one.</p>
     <p class="deadline" data-m="up" style="--d:620ms"><span class="label">Kindly reply by January 10, 2027</span></p>
   </div>
 
   <div class="paper-card rsvp-box" data-m="up" style="--d:200ms" id="rsvpbox">
     <form id="rsvpform" novalidate>
       <div id="guests"></div>
-      <button type="button" class="add" id="addguest"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 1v10M1 6h10"/></svg>Add another guest</button>
+      <button type="button" class="add" id="addguest"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 1v10M1 6h10"/></svg>Add a plus one</button>
 
       <div class="shared">
         <label class="fld"><span>Email</span>
@@ -1028,14 +1027,11 @@ html.veiled .veil{display:block}
 </section>
 </main>
 
-<!-- ═════════════ 10 · one last photograph ═════════════ -->
+<!-- ═════════════ 10 · one last photograph: their initials in the sand ═════════════ -->
 <footer class="foot">
-  <div class="bgimg" aria-hidden="true"><img src="../assets/amy-bobby-bw.jpg" alt="" loading="lazy" decoding="async"></div>
-  <p class="kicker" data-m="up" style="--d:150ms">With love,</p>
-  <p class="foot-names" data-m="up" style="--d:250ms"><span aria-hidden="true">A &amp; B</span><span class="sr">Amy and Bobby</span></p>
-  <div class="dbl" data-m="up" style="--d:550ms" aria-hidden="true"></div>
-  <p class="label" data-m="up" style="--d:650ms">Sunday · March 7 · 2027</p>
-  <p class="foot-small" data-m="up" style="--d:750ms">The House on the River · Fort Lauderdale</p>
+  <div class="bgimg" aria-hidden="true"><img src="../assets/sand-heart.jpg" alt="" loading="lazy" decoding="async"></div>
+  <p class="label" data-m="up" style="--d:250ms">Sunday · March 7 · 2027</p>
+  <p class="foot-small" data-m="up" style="--d:350ms">The House on the River · Fort Lauderdale</p>
 </footer>
 
 
@@ -1055,15 +1051,19 @@ window.CONFIG = {
     location: 'The House on the River, 301 SW 3rd Ave, Fort Lauderdale, FL 33312',
     description: 'Guests arrive at 4:00 PM. Garden formal. Details: https://amyandbobby.github.io/invitation/'
   },
-  parking: '',   // fill in once the venue manager confirms; empty keeps the "coming soon" note
+  parking: '',   // optional: replaces the parking note above; empty keeps it
   gifts: {
     fundUrl: '',   // e.g. https://www.zola.com/wedding/amyandbobby/registry
   },
   rsvp: {
-    // Google Apps Script web-app URL (see rsvp/README.md). Empty = not connected yet.
+    // Each reply is emailed here, through FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is
+    // switched on once: the first reply sent to it brings an "Activate Form" email whose button has to be clicked.
+    // FormSubmit then sends a random code that can stand in for the address, so the address isn't visible in the page.
+    emailTo: 'amysantos94@gmail.com',
+    // optional, as well or instead: a Google Apps Script web-app URL that saves each reply as rows in a Google Sheet
     endpoint: '',
     deadline: '2027-01-10T23:59:59-05:00',
-    maxGuests: 8,
+    maxGuests: 2,   // you and a plus one
   },
   // optional song; with one set, the opening waits for a tap (phones only allow sound after one), e.g. '../assets/our-song.mp3'
   music: '',
@@ -1175,7 +1175,7 @@ window.Motion = (function () {
     el.style.clipPath = 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
   }
   /* the invitation's border, drawn to fit the card: a heavy rule and a hairline with a row of dots between them, stepped in
-     at each corner. The roses lying over it at the top left and bottom right are pictures (.posy), not part of the drawing. */
+     at each corner. The flowers lying over it (the meadow along the bottom, a spray at each top corner) are pictures (.posy), not part of the drawing. */
   function etch(card) {
     var svg = $('svg.etch', card), w = card.offsetWidth, h = card.offsetHeight; if (!svg || !w || !h) return;
     var s = Math.max(.6, Math.min(1.18, w / 560)), f = function (n) { return n.toFixed(1); };
@@ -1210,10 +1210,12 @@ window.Motion = (function () {
   if (reduced) $$('[data-m]').forEach(show);
   var rest = $$('[data-m]').filter(function (el) { return !hero.contains(el); });
   if (!reduced && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: .01 });
-    rest.forEach(function (el) { io.observe(el); });
+    var reveal = function (es, obs) { es.forEach(function (e) { if (e.isIntersecting) { show(e.target); obs.unobserve(e.target); } }); };
+    // things wait until they are a little way into view, except in the footer: the page ends there, so its last lines
+    // can never scroll more than a few pixels up from the bottom edge
+    var io = new IntersectionObserver(reveal, { rootMargin: '0px 0px -10% 0px', threshold: .01 }),
+        ioEnd = new IntersectionObserver(reveal, { threshold: .01 }), foot = $('.foot');
+    rest.forEach(function (el) { (foot && foot.contains(el) ? ioEnd : io).observe(el); });
   } else rest.forEach(show);
 
   /* the slideshow on the first screen: each photograph holds for three and a half seconds with a slow push-in, then the next fades in
@@ -1376,7 +1378,7 @@ window.Motion = (function () {
 
   var seq = 0;
   function guestHTML(id, n) {
-    return '<div class="guest-top"><span class="guest-no">' + (n === 1 ? 'Your reply' : 'Guest ' + n) + '</span>' +
+    return '<div class="guest-top"><span class="guest-no">' + (n === 1 ? 'Your reply' : 'Your plus one') + '</span>' +
       (n > 1 ? '<button type="button" class="rm" data-rm>Remove</button>' : '') + '</div>' +
       '<label class="fld"><span>Full name</span><input type="text" name="name-' + id + '" required autocomplete="' + (n === 1 ? 'name' : 'off') + '" placeholder="First and last name"></label>' +
       '<fieldset class="fset"><legend>Will ' + (n === 1 ? 'you' : 'they') + ' be joining us?</legend><div class="choice">' +
@@ -1387,7 +1389,7 @@ window.Motion = (function () {
   }
   function renumber() {
     var gs = list.querySelectorAll('.guest');
-    gs.forEach(function (g, i) { g.querySelector('.guest-no').textContent = i ? 'Guest ' + (i + 1) : 'Your reply'; });
+    gs.forEach(function (g, i) { g.querySelector('.guest-no').textContent = i ? 'Your plus one' : 'Your reply'; });
     add.hidden = gs.length >= C.maxGuests;
   }
   // new guests unfold into place; removed ones fold away
@@ -1440,7 +1442,7 @@ window.Motion = (function () {
     e.preventDefault(); msg.textContent = '';
     var guests = collect(), gEls = list.querySelectorAll('.guest');
     for (var i = 0; i < guests.length; i++) {
-      if (!guests[i].name) return fail('Please add a name for ' + (i ? 'guest ' + (i + 1) : 'yourself') + '.', gEls[i].querySelector('input[type=text]'));
+      if (!guests[i].name) return fail('Please add a name for ' + (i ? 'your plus one' : 'yourself') + '.', gEls[i].querySelector('input[type=text]'));
       if (!guests[i].attending) return fail('Please let us know whether ' + guests[i].name.split(' ')[0] + ' can make it.', gEls[i].querySelector('input[type=radio]'));
     }
     var email = $('email');
@@ -1453,28 +1455,59 @@ window.Motion = (function () {
       email: email.value.trim(), message: $('message').value.trim(), guests: guests,
     };
 
-    if (!C.endpoint) {
+    if (!C.emailTo && !C.endpoint) {
       var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
       if (!local) return fail("Online RSVPs aren't open just yet. Please check back soon!");
       console.info('[RSVP preview — not saved]', payload);
       return thanks(payload, true);
     }
     btn.disabled = true; btn.textContent = 'Sending…';
-    var body = JSON.stringify(payload);
-    // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight
-    fetch(C.endpoint, { method: 'POST', body: body })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'bad'); thanks(payload); })
-      .catch(function (err) {
-        if (err && err.name === 'TypeError') {
-          // the response was unreadable (a redirect or CORS quirk): send once more blind; the same id lets duplicates be spotted
-          return fetch(C.endpoint, { method: 'POST', body: body, mode: 'no-cors' }).then(function () { thanks(payload); });
-        }
-        throw err;
-      })
-      .catch(function () { fail("Something went wrong sending your RSVP. Please try again, or message Amy or Bobby directly."); })
+    // the email service can take up to a minute to answer: after a few seconds, say so, so nobody leaves or sends twice
+    var slow = setTimeout(function () { msg.textContent = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 6000);
+    var jobs = [];
+    if (C.emailTo) jobs.push(emailIt(payload));
+    if (C.endpoint) jobs.push(sheetIt(payload));
+    Promise.all(jobs)
+      .then(function () { clearTimeout(slow); msg.textContent = ''; thanks(payload); })
+      .catch(function () { clearTimeout(slow); fail("Something went wrong sending your RSVP. Please try again, or message Amy or Bobby directly."); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send'; });
   });
+
+  /* one email per reply, which FormSubmit lays out as a table: who replied, whether each is coming, what they can't eat,
+     how many are coming in all, and their note. Replying to the email answers the guest. */
+  function emailIt(p) {
+    var g = p.guests, yes = g.filter(function (x) { return x.attending === 'yes'; }).length;
+    var said = function (x) { return x.attending === 'yes' ? 'Yes, joyfully accepts' : 'No, regretfully declines'; };
+    var diet = function (x) { return x.attending === 'yes' ? (x.dietary || 'None') : '—'; };
+    var d = {
+      _subject: 'New RSVP: ' + g.map(function (x) { return x.name; }).join(' & ') + ' (' + (yes ? yes + ' attending' : 'not attending') + ')',
+      _template: 'table', _captcha: 'false', _replyto: p.email,
+      'Name': g[0].name, 'Attending': said(g[0]), 'Dietary restrictions': diet(g[0]),
+    };
+    if (g[1]) { d['Plus one'] = g[1].name; d['Plus one attending'] = said(g[1]); d['Plus one dietary restrictions'] = diet(g[1]); }
+    else d['Plus one'] = 'None';
+    d['Total attending'] = String(yes);
+    d['Email'] = p.email;
+    d['Note to the couple'] = p.message || '—';
+    return fetch('https://formsubmit.co/ajax/' + C.emailTo.trim(), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || String(j.success) !== 'true') throw new Error((j && j.message) || 'not sent'); });
+  }
+
+  // a row per guest in the Google Sheet. text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight
+  function sheetIt(p) {
+    var body = JSON.stringify(p);
+    return fetch(C.endpoint, { method: 'POST', body: body })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'bad'); })
+      .catch(function (err) {
+        // the response was unreadable (a redirect or CORS quirk): send once more blind; the same id lets duplicates be spotted
+        if (err && err.name === 'TypeError') return fetch(C.endpoint, { method: 'POST', body: body, mode: 'no-cors' }).then(function () {});
+        throw err;
+      });
+  }
 
   function thanks(p, preview) {
     var yes = p.guests.filter(function (g) { return g.attending === 'yes'; }).length;

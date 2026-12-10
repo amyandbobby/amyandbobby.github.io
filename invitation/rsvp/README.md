@@ -1,4 +1,24 @@
-# Connecting the RSVP form to a Google Sheet
+# Where RSVPs go
+
+## By email
+
+Each reply is emailed through [FormSubmit](https://formsubmit.co), which is free, needs no account and has no monthly limit. The email shows who replied, whether each guest is coming, any dietary restrictions, how many are coming in all, the guest's email address and their note. Its subject reads like `New RSVP: Jane Smith & John Smith (2 attending)`, and replying to it answers the guest.
+
+The site sends replies to Amy's address (`CONFIG.rsvp.emailTo`).
+
+To send replies to an address:
+
+1. In `invitation/index.html`, put the address in `CONFIG.rsvp.emailTo` and publish.
+2. Send one test RSVP from the live site. That first reply isn't delivered: FormSubmit emails the address an **Activate Form** link instead (look in Spam or Promotions too). Click the link in the newest of those emails: each new one cancels the links in the ones before it.
+3. Send another test RSVP. It should arrive as the RSVP email.
+4. Optional: the activation also brings a random code. Putting that code in `emailTo` in place of the address keeps the address out of the page's source, away from spam bots.
+
+If the address hasn't been activated, the form tells the guest something went wrong and asks them to try again or message Amy or Bobby, so activate the address before sharing the link. If a guest changes their answer, a second email arrives; the newest one is their current answer.
+
+## In a Google Sheet (optional, not set up)
+
+The form can also add a row per guest to a Google Sheet, as well as or instead of the email.
+
 
 The RSVP form sends each reply to a small Google Apps Script that adds one row per guest to a Google Sheet Amy owns. It's free and has no monthly limit that a wedding would reach.
 
@@ -19,4 +39,4 @@ Send a test RSVP from the live site and check that a row appears in the sheet, t
 - If a guest sends a second reply to change their answer, it arrives as new rows. The latest row for a name is the current answer.
 - If you change the script later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 - The form closes itself after January 10, 2027 (`CONFIG.rsvp.deadline`). Adding `?rsvp=open` to the address reopens it for a late guest.
-- Opened from `localhost` with no endpoint set, the form runs in preview mode: it shows the thank-you screen but saves nothing.
+- Opened from `localhost` with neither `emailTo` nor `endpoint` set, the form runs in preview mode: it shows the thank-you screen but saves nothing.
