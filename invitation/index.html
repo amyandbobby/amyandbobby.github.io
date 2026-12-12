@@ -321,6 +321,11 @@ html.reduced .vellum{display:none !important}
 .par{position:absolute;left:0;right:0;top:-8%;bottom:-8%;will-change:transform}
 .rev{position:absolute;inset:0}
 .rev img{width:100%;height:100%;object-fit:cover}
+/* a picture that isn't a 3:4 photo gets an arch of its own shape (--ar), filled edge to edge and without the parallax drift, so
+   nothing important is cropped. --k sets its width against the usual arch: chapter one's phone screen is the usual height but
+   narrower (600 × 1065), chapter two's landscape photo is the usual width in a square */
+.pic.fit{width:calc(min(100%, 380px) * var(--k, 1));aspect-ratio:var(--ar)}
+.arch > .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:rgba(38,42,30,.6)}
 .ph .orn{width:120px;margin:0;color:rgba(122,98,58,.75)}
 .ph span{font:italic 400 18px/1 var(--body)}
@@ -333,6 +338,7 @@ html.reduced .vellum{display:none !important}
   .chap,.chap:nth-child(even){grid-template-columns:1fr;text-align:center;gap:44px}
   .chap:nth-child(even) .pic{order:0}
   .pic{width:min(72%, 300px)}
+  .pic.fit{width:calc(min(72%, 300px) * var(--k, 1))}
   .chap-no{justify-content:center}.chap-no::before{content:"";width:56px;height:1px;background:currentColor;opacity:.7}
   .chap p.body{margin:0 auto}
 }
@@ -741,14 +747,12 @@ html.veiled .veil{display:block}
     <h2 class="title" id="h-story" data-m="up" style="--d:150ms">Our Story</h2>
     <svg class="orn" data-m="up" style="--d:450ms" aria-hidden="true"><use href="#orn"/></svg>
   </div>
-  <!-- STORY: swap each .ph placeholder for <img src="../assets/story-…jpg" alt="…"> -->
   <div class="story wrap">
     <article class="chap">
-      <div class="pic" data-m="up">
+      <div class="pic fit" data-m="up" style="--ar:600 / 1065;--k:.7512">
         <svg class="arch-line" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg>
-        <div class="arch"><div class="par"><div class="rev">
-          <div class="ph"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><span>Photo to come</span></div>
-        </div></div></div>
+        <!-- the screen from the day they matched, filling an arch shaped to it -->
+        <div class="arch"><img class="fill" src="../assets/story-match.webp" width="600" height="1065" alt="The phone screen from the day Amy and Bobby matched: “It’s a match!” with a photo of each of them" loading="lazy" decoding="async"></div>
       </div>
       <div class="txt">
         <p class="chap-no" data-m="up" style="--d:250ms">Chapter one</p>
@@ -758,11 +762,10 @@ html.veiled .veil{display:block}
       </div>
     </article>
     <article class="chap">
-      <div class="pic" data-m="up">
+      <div class="pic fit" data-m="up" style="--ar:1">
         <svg class="arch-line" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg>
-        <div class="arch"><div class="par"><div class="rev">
-          <div class="ph"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><span>Photo to come</span></div>
-        </div></div></div>
+        <!-- Foxy Brown, where they had brunch on their first date: a landscape photo, so a square arch (a taller one would cut the sign) -->
+        <div class="arch"><img class="fill" src="../assets/story-foxy-brown.webp" width="942" height="942" alt="The front of Foxy Brown, the restaurant where Amy and Bobby had brunch on their first date" loading="lazy" decoding="async"></div>
       </div>
       <div class="txt">
         <p class="chap-no" data-m="up" style="--d:250ms">Chapter two</p>
