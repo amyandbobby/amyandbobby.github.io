@@ -135,6 +135,8 @@ img{display:block}
 .btn.light:active{color:var(--ink)}
 .btn svg{width:16px;height:16px;flex:none}
 .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+/* a button whose words may wrap onto two lines on a phone: the icon rides along at the start of the first line, so both lines stay centred */
+.btn .inl svg{display:inline-block;vertical-align:-2px;margin-right:11px}
 .tlink{font:500 13.5px/1 var(--caps);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;
   padding:10px 2px;background:linear-gradient(var(--rose-ink),var(--rose-ink)) 0 calc(100% - 6px)/0 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 calc(100% - 6px)/100% 1px no-repeat;transition:background-size .45s var(--ease)}
 .tlink:hover{background-size:100% 1px,100% 1px}
@@ -979,7 +981,7 @@ html.veiled .veil{display:block}
   </div>
   <p class="gift-text" data-m="up"><em>Your presence is the greatest gift.</em> If you'd like to give us something, a monetary gift would be warmly appreciated as we start married life together.</p>
   <div class="btns" data-m="up" style="--d:180ms">
-    <a class="btn" id="fund" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z"/></svg>Contribute to Our Marriage Fund</a>
+    <a class="btn" id="fund" href="#" target="_blank" rel="noopener"><span class="inl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z"/></svg>A Gift for Our Next Chapter</span></a>
   </div>
 </section>
 </main>
@@ -1010,7 +1012,7 @@ window.CONFIG = {
   },
   parking: '',   // optional: replaces the parking note above; empty keeps it
   gifts: {
-    fundUrl: '',   // e.g. https://www.zola.com/wedding/amyandbobby/registry
+    fundUrl: 'https://www.honeyfund.com/site/amy-and-bobby',   // their Honeyfund page (the Gifts button opens it)
   },
   rsvp: {
     // Each reply is emailed here, through FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is
