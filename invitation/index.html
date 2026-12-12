@@ -490,6 +490,10 @@ textarea:focus{outline:none;background-color:rgba(142,59,82,.035)}
 }
 .rsvp-box.sent form{display:none}.rsvp-box.sent #done{display:block}
 .rsvp-box.isclosed form{display:none}.rsvp-box.isclosed .closed{display:block}
+/* the form's code didn't start (or scripts are off): a note instead of a form that can't send */
+.rsvp-down{display:none;text-align:center;font:italic 400 21px/1.5 var(--body);color:var(--ink-2);max-width:26em;margin:0 auto;padding:12px 0}
+.rsvp-box.down form,html:not(.js) #rsvpform{display:none}
+.rsvp-box.down .rsvp-down,html:not(.js) .rsvp-box:not(.isclosed) .rsvp-down{display:block}
 
 /* gifts */
 .gift-text{font:400 clamp(20px, 2.1vw, 24px)/1.65 var(--body);color:var(--ink-2);max-width:28em;margin-bottom:38px}
@@ -968,6 +972,8 @@ html.veiled .veil{display:block}
       <div class="btns"><button class="btn ghost" type="button" id="again">Change or add a reply</button></div>
     </div>
 
+    <p class="rsvp-down">Our RSVP form didn't load. Please refresh the page, or message Amy or Bobby directly to reply.</p>
+
     <div class="done closed">
       <span class="done-h">RSVPs are closed</span>
       <p>Replies closed on January 10, 2027. If you still need to reach us, please message Amy or Bobby directly.</p>
@@ -1017,16 +1023,6 @@ window.CONFIG = {
   gifts: {
     fundUrl: 'https://www.honeyfund.com/site/amy-and-bobby',   // their Honeyfund page (the Gifts button opens it)
   },
-  rsvp: {
-    // Each reply is emailed here, through FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is
-    // switched on once: the first reply sent to it brings an "Activate Form" email whose button has to be clicked.
-    // FormSubmit then sends a random code that can stand in for the address, so the address isn't visible in the page.
-    emailTo: 'amysantos94@gmail.com',
-    // optional, as well or instead: a Google Apps Script web-app URL that saves each reply as rows in a Google Sheet
-    endpoint: '',
-    deadline: '2027-01-10T23:59:59-05:00',
-    maxGuests: 2,   // you and a plus one
-  },
   // optional song; with one set, the opening waits for a tap (phones only allow sound after one), e.g. '../assets/our-song.mp3'
   music: '',
 };
@@ -1074,6 +1070,21 @@ window.CONFIG = {
   }
   link($('fund'), C.gifts.fundUrl);
 })();
+</script>
+
+<script>
+/* ═════════════ RSVP settings: edit here. They sit in a script of their own, so a slip while editing the details above
+   (a missing comma, say) can't stop guests from replying ═════════════ */
+(window.CONFIG = window.CONFIG || {}).rsvp = {
+  // Each reply is emailed here, through FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is
+  // switched on once: the first reply sent to it brings an "Activate Form" email whose button has to be clicked.
+  // A new address has to be switched on the same way, so after changing it, send a test reply straight away.
+  emailTo: 'amysantos94@gmail.com',
+  // optional, as well or instead: a Google Apps Script web-app URL that saves each reply as rows in a Google Sheet
+  endpoint: '',
+  deadline: '2027-01-10T23:59:59-05:00',
+  maxGuests: 2,   // you and a plus one
+};
 </script>
 
 <script>
@@ -1311,9 +1322,24 @@ window.Motion = (function () {
 <script>
 /* ═════════════════════════ RSVP ═════════════════════════ */
 (function () {
-  var C = window.CONFIG.rsvp, $ = function (id) { return document.getElementById(id); }, reduced = Motion.reduced;
+  var C = (window.CONFIG && window.CONFIG.rsvp) || {}, $ = function (id) { return document.getElementById(id); },
+      reduced = document.documentElement.classList.contains('reduced');
   var box = $('rsvpbox'), form = $('rsvpform'), list = $('guests'), add = $('addguest'), msg = $('formmsg'), btn = $('submit');
   if (Date.now() > new Date(C.deadline).getTime() && !/[?&]rsvp=open/.test(location.search)) { box.classList.add('isclosed'); return; }
+
+  // The replies sent from this browser, kept on the guest's own device: a guest who comes back sees their reply (not a fresh
+  // form) until they choose "Change or add a reply", which starts from their answers; and when someone replies again (to
+  // change their answer, or add a plus one) Amy's email says it's an update and replaces the earlier one.
+  var KEY = 'amyandbobby-rsvp', sentHere = [];
+  try { sentHere = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(sentHere)) sentHere = []; } catch (_) {}
+  var norm = function (n) { return String(n).toLowerCase().replace(/\s+/g, ' ').trim(); };
+  function earlier(guests) {   // when this browser last sent a reply naming any of these guests, if it did
+    for (var i = sentHere.length - 1; i >= 0; i--) {
+      var r = sentHere[i];
+      if (r && r.names && r.at && guests.some(function (g) { return r.names.some(function (n) { return norm(n) === norm(g.name); }); })) return r.at;
+    }
+    return '';
+  }
 
   var seq = 0;
   function guestHTML(id, n) {
@@ -1329,7 +1355,7 @@ window.Motion = (function () {
   function renumber() {
     var gs = list.querySelectorAll('.guest');
     gs.forEach(function (g, i) { g.querySelector('.guest-no').textContent = i ? 'Your plus one' : 'Your reply'; });
-    add.hidden = gs.length >= C.maxGuests;
+    add.hidden = gs.length >= (C.maxGuests || 2);
   }
   // new guests unfold into place; removed ones fold away
   function grow(el, open) {
@@ -1392,6 +1418,7 @@ window.Motion = (function () {
       id: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).toUpperCase(),
       submittedAt: new Date().toISOString(),
       email: email.value.trim(), message: $('message').value.trim(), guests: guests,
+      updates: earlier(guests),   // the time of the earlier reply this one replaces, or ''
     };
 
     if (!C.emailTo && !C.endpoint) {
@@ -1407,7 +1434,13 @@ window.Motion = (function () {
     if (C.emailTo) jobs.push(emailIt(payload));
     if (C.endpoint) jobs.push(sheetIt(payload));
     Promise.all(jobs)
-      .then(function () { clearTimeout(slow); msg.textContent = ''; thanks(payload); })
+      .then(function () {
+        clearTimeout(slow); msg.textContent = '';
+        sentHere = sentHere.concat({ names: guests.map(function (g) { return g.name; }), at: payload.submittedAt,
+          guests: guests, email: payload.email, message: payload.message }).slice(-12);
+        try { localStorage.setItem(KEY, JSON.stringify(sentHere)); } catch (_) {}
+        thanks(payload);
+      })
       .catch(function () { clearTimeout(slow); fail("Something went wrong sending your RSVP. Please try again, or message Amy or Bobby directly."); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send'; });
   });
@@ -1419,10 +1452,15 @@ window.Motion = (function () {
     var said = function (x) { return x.attending === 'yes' ? 'Yes, joyfully accepts' : 'No, regretfully declines'; };
     var diet = function (x) { return x.attending === 'yes' ? (x.dietary || 'None') : '—'; };
     var d = {
-      _subject: 'New RSVP: ' + g.map(function (x) { return x.name; }).join(' & ') + ' (' + (yes ? yes + ' attending' : 'not attending') + ')',
+      _subject: (p.updates ? 'Updated RSVP: ' : 'New RSVP: ') + g.map(function (x) { return x.name; }).join(' & ') + ' (' + (yes ? yes + ' attending' : 'not attending') + ')',
       _template: 'table', _captcha: 'false', _replyto: p.email,
-      'Name': g[0].name, 'Attending': said(g[0]), 'Dietary restrictions': diet(g[0]),
     };
+    if (p.updates) {
+      var when = p.updates;
+      try { when = new Date(p.updates).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (_) {}
+      d['Updated reply'] = 'This replaces their earlier reply, sent ' + when + ' (Eastern). Go by this one.';
+    }
+    d['Name'] = g[0].name; d['Attending'] = said(g[0]); d['Dietary restrictions'] = diet(g[0]);
     if (g[1]) { d['Plus one'] = g[1].name; d['Plus one attending'] = said(g[1]); d['Plus one dietary restrictions'] = diet(g[1]); }
     else d['Plus one'] = 'None';
     d['Total attending'] = String(yes);
@@ -1448,11 +1486,12 @@ window.Motion = (function () {
       });
   }
 
-  function thanks(p, preview) {
+  function thanks(p, preview, returning) {
     var yes = p.guests.filter(function (g) { return g.attending === 'yes'; }).length;
     var first = p.guests[0].name.split(' ')[0];
     $('done-h').textContent = yes ? 'Thank you, ' + first + '!' : "We'll miss you, " + first;
-    $('done-p').textContent = (yes ? "We can't wait to celebrate with you on March 7." : "Thank you for letting us know — you'll be with us in spirit.") +
+    $('done-p').textContent = (returning ? 'We have your reply. ' : p.updates ? "We've updated your reply. " : '') +
+      (yes ? "We can't wait to celebrate with you on March 7." : "Thank you for letting us know — you'll be with us in spirit.") +
       (preview ? ' (Preview: this reply was not saved.)' : '');
     $('done-list').innerHTML = '';
     p.guests.forEach(function (g) {
@@ -1460,6 +1499,7 @@ window.Motion = (function () {
       var b = document.createElement('b'); b.textContent = g.attending === 'yes' ? '· Attending' : '· Not attending';
       li.appendChild(b); $('done-list').appendChild(li);
     });
+    if (returning) { box.classList.add('sent'); return; }
     var go = function () {
       box.classList.add('sent');
       var done = $('done');
@@ -1475,7 +1515,30 @@ window.Motion = (function () {
     form.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.98) translateY(-10px)' }], { duration: 380, easing: 'cubic-bezier(.65,0,.35,1)' }).onfinish = go;
   }
   $('again').addEventListener('click', function () { box.classList.remove('sent'); });
+
+  function restore(r) {   // put a reply's answers back in the form
+    while (list.children.length < Math.min(r.guests.length, C.maxGuests || 2)) addGuest(false);
+    r.guests.forEach(function (g, i) {
+      var el = list.children[i]; if (!el) return;
+      var id = el.dataset.id, radio = el.querySelector('input[name="att-' + id + '"][value="' + g.attending + '"]');
+      el.querySelector('[name="name-' + id + '"]').value = g.name || '';
+      if (radio) { radio.checked = true; el.dataset.att = g.attending; }
+      el.querySelector('[name="diet-' + id + '"]').value = g.dietary || '';
+    });
+    $('email').value = r.email || ''; $('message').value = r.message || '';
+  }
+  var latest = sentHere[sentHere.length - 1];
+  if (latest && Array.isArray(latest.guests) && latest.guests.length && latest.guests[0].name) {
+    try { restore(latest); thanks(latest, false, true); } catch (_) { box.classList.remove('sent'); }
+  }
+  box.classList.add('ready');
 })();
+</script>
+
+<script>
+/* if the RSVP code above stopped before it was ready (and the replies aren't simply closed), show the note asking guests to
+   refresh or message Amy or Bobby, rather than a form that can't send */
+(function () { var b = document.getElementById('rsvpbox'); if (b && !/\b(ready|isclosed)\b/.test(b.className)) b.classList.add('down'); })();
 </script>
 
 <script>

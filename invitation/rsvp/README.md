@@ -4,7 +4,9 @@
 
 Each reply is emailed through [FormSubmit](https://formsubmit.co), which is free, needs no account and has no monthly limit. The email shows who replied, whether each guest is coming, any dietary restrictions, how many are coming in all, the guest's email address and their note. Its subject reads like `New RSVP: Jane Smith & John Smith (2 attending)`, and replying to it answers the guest.
 
-The site sends replies to Amy's address (`CONFIG.rsvp.emailTo`).
+The site sends replies to Amy's address (`CONFIG.rsvp.emailTo`). The RSVP settings sit in a small script of their own, just below the page's main `CONFIG` block, so a slip while editing the other details can't stop guests from replying.
+
+A guest who comes back to the page after replying sees their reply (who is coming) rather than a fresh form; **Change or add a reply** opens the form with their answers filled in. When a guest replies again from the same browser (to change their answer or add a plus one), the email's subject starts `Updated RSVP:` instead, and its first line says which earlier reply it replaces: go by the newest. A reply from a different phone or computer can't be recognised this way and arrives as a `New RSVP`.
 
 To send replies to an address:
 
@@ -40,3 +42,4 @@ Send a test RSVP from the live site and check that a row appears in the sheet, t
 - If you change the script later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
 - The form closes itself after January 10, 2027 (`CONFIG.rsvp.deadline`). Adding `?rsvp=open` to the address reopens it for a late guest.
 - Opened from `localhost` with neither `emailTo` nor `endpoint` set, the form runs in preview mode: it shows the thank-you screen but saves nothing.
+- If the form's code ever fails to start (or a guest has scripts turned off), the RSVP card shows a note asking them to refresh or message Amy or Bobby, instead of a form that can't send.
