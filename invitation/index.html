@@ -468,6 +468,11 @@ textarea:focus{outline:none;background-color:rgba(142,59,82,.035)}
 .add:hover{color:var(--rose-ink);border-color:var(--rose-ink)}
 .add:hover svg{transform:rotate(90deg)}
 .add[hidden]{display:none}
+/* bigger tap areas for "Remove" and "Add a plus one" (at least 44px tall), without moving anything */
+.rm,.add{position:relative}
+.rm::after,.add::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+/* on touch screens, the Yes / No choices are 44px tall too */
+@media (pointer:coarse), (max-width:480px){ .choice span{padding:9px 0} }
 .shared{border-top:1px solid rgba(160,132,82,.38);padding-top:32px;display:flex;flex-direction:column;gap:26px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .submit{align-self:center;margin-top:8px;min-width:240px}
@@ -480,6 +485,9 @@ textarea:focus{outline:none;background-color:rgba(142,59,82,.035)}
 .done li{font:500 14px/1.5 var(--caps);letter-spacing:.16em;text-transform:uppercase}
 .done li b{font-weight:500;color:var(--rose-ink);margin-left:8px}
 .done .btns{margin-top:28px}
+.done .done-note{font-size:18px;margin-top:22px}
+/* the two buttons stack, the same width */
+.done .btns{flex-direction:column;align-items:stretch;max-width:370px;margin-left:auto;margin-right:auto}
 @media (max-width:480px){
   .rsvp-box{padding:44px 26px 40px}
   .deadline::before,.deadline::after{display:none}
@@ -498,6 +506,14 @@ textarea:focus{outline:none;background-color:rgba(142,59,82,.035)}
 /* gifts */
 .gift-text{font:400 clamp(20px, 2.1vw, 24px)/1.65 var(--body);color:var(--ink-2);max-width:28em;margin-bottom:38px}
 .gift-text em{color:var(--rose-ink)}
+/* the gift button is what this section is for, so it's filled in the wedding's wine colour rather than outlined like the
+   other buttons; it darkens to ink on hover, like the rest */
+.btn.solid{color:var(--cream);background:var(--rose-ink);border-color:var(--rose-ink);min-height:62px;padding:16px 46px;font-size:15px;
+  transition:color .55s var(--ease),border-color .6s var(--ease)}
+.btn.solid::after{opacity:.55}
+@media (hover:hover){ .btn.solid:hover{color:var(--cream);border-color:var(--ink)} }
+.btn.solid:active{color:var(--cream);border-color:var(--ink)}
+@media (max-width:480px){ .btn.solid{padding:14px 26px} }
 
 /* footer: one last photograph */
 .foot{position:relative;min-height:min(92svh, max(860px, 40vw));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;
@@ -955,9 +971,9 @@ html.veiled .veil{display:block}
 
       <div class="shared">
         <label class="fld"><span>Email</span>
-          <input type="email" name="email" id="email" required autocomplete="email" placeholder="So we can send you any updates"></label>
+          <input type="email" name="email" id="email" required maxlength="120" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="So Amy can reach you"></label>
         <label class="fld"><span>A note for the couple <em>optional</em></span>
-          <textarea name="message" id="message" placeholder="Song requests, well wishes…"></textarea></label>
+          <textarea name="message" id="message" maxlength="2000" placeholder="Song requests, well wishes…"></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label>
       </div>
 
@@ -969,7 +985,8 @@ html.veiled .veil{display:block}
       <span class="done-h" id="done-h">Thank you!</span>
       <p id="done-p">We've got your reply.</p>
       <ul id="done-list"></ul>
-      <div class="btns"><button class="btn ghost" type="button" id="again">Change or add a reply</button></div>
+      <p class="done-note" id="done-note">If anything changes, please let Amy know directly.</p>
+      <div class="btns"><button class="btn ghost" type="button" id="another">RSVP for someone else</button></div>
     </div>
 
     <p class="rsvp-down">Our RSVP form didn't load. Please refresh the page, or message Amy or Bobby directly to reply.</p>
@@ -990,7 +1007,7 @@ html.veiled .veil{display:block}
   </div>
   <p class="gift-text" data-m="up"><em>Your presence is the greatest gift.</em> If you'd like to give us something, a monetary gift would be warmly appreciated as we start married life together.</p>
   <div class="btns" data-m="up" style="--d:180ms">
-    <a class="btn" id="fund" href="#" target="_blank" rel="noopener"><span class="inl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z"/></svg>A Gift for Our Next Chapter</span></a>
+    <a class="btn solid" id="fund" href="#" target="_blank" rel="noopener"><span class="inl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z"/></svg>A Gift for Our Next Chapter</span></a>
   </div>
 </section>
 </main>
@@ -1076,12 +1093,14 @@ window.CONFIG = {
 /* ═════════════ RSVP settings: edit here. They sit in a script of their own, so a slip while editing the details above
    (a missing comma, say) can't stop guests from replying ═════════════ */
 (window.CONFIG = window.CONFIG || {}).rsvp = {
-  // Each reply is emailed here, through FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is
-  // switched on once: the first reply sent to it brings an "Activate Form" email whose button has to be clicked.
-  // A new address has to be switched on the same way, so after changing it, send a test reply straight away.
+  // The Google Apps Script web-app URL (see rsvp/README.md). The script does everything for a reply in one step: it saves
+  // it in the Google Sheet, emails the guest a confirmation and emails Amy. Left '', the form works through emailTo alone.
+  endpoint: 'https://script.google.com/macros/s/AKfycbysKYq6PazqwtDd3Rk9OyQJP7EyTsSdXY4wcardnht0bRuOX41MJc4g98Dg5NyAG-4D/exec',
+  // The spare. If the script can't be reached, or it saved a reply but didn't email Amy, the reply is emailed here through
+  // FormSubmit (formsubmit.co: free, no account; see rsvp/README.md). The address is switched on once: the first reply
+  // sent to it brings an "Activate Form" email whose button has to be clicked. A new address has to be switched on the
+  // same way, so after changing it, send a test reply straight away.
   emailTo: 'amysantos94@gmail.com',
-  // optional, as well or instead: a Google Apps Script web-app URL that saves each reply as rows in a Google Sheet
-  endpoint: '',
   deadline: '2027-01-10T23:59:59-05:00',
   maxGuests: 2,   // you and a plus one
 };
@@ -1323,34 +1342,29 @@ window.Motion = (function () {
 /* ═════════════════════════ RSVP ═════════════════════════ */
 (function () {
   var C = (window.CONFIG && window.CONFIG.rsvp) || {}, $ = function (id) { return document.getElementById(id); },
-      reduced = document.documentElement.classList.contains('reduced');
+      reduced = document.documentElement.classList.contains('reduced'),
+      // a preview on this computer (from a local server, or the file opened straight from its folder), not the real site
+      local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),
+      // FormSubmit, the spare, emails Amy directly, so a preview never uses it: a test can't reach her that way
+      spareTo = function () { return local ? '' : String(C.emailTo || '').trim(); };
   var box = $('rsvpbox'), form = $('rsvpform'), list = $('guests'), add = $('addguest'), msg = $('formmsg'), btn = $('submit');
   if (Date.now() > new Date(C.deadline).getTime() && !/[?&]rsvp=open/.test(location.search)) { box.classList.add('isclosed'); return; }
 
-  // The replies sent from this browser, kept on the guest's own device: a guest who comes back sees their reply (not a fresh
-  // form) until they choose "Change or add a reply", which starts from their answers; and when someone replies again (to
-  // change their answer, or add a plus one) Amy's email says it's an update and replaces the earlier one.
-  var KEY = 'amyandbobby-rsvp', sentHere = [];
-  try { sentHere = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(sentHere)) sentHere = []; } catch (_) {}
-  var norm = function (n) { return String(n).toLowerCase().replace(/\s+/g, ' ').trim(); };
-  function earlier(guests) {   // when this browser last sent a reply naming any of these guests, if it did
-    for (var i = sentHere.length - 1; i >= 0; i--) {
-      var r = sentHere[i];
-      if (r && r.names && r.at && guests.some(function (g) { return r.names.some(function (n) { return norm(n) === norm(g.name); }); })) return r.at;
-    }
-    return '';
-  }
+  // Nothing about a reply is kept in the browser: every visit starts with a fresh form. (This also clears what an
+  // earlier version of the site kept.)
+  try { localStorage.removeItem('amyandbobby-rsvp'); } catch (_) {}
+  if (C.endpoint) $('email').placeholder = "We'll email your confirmation here";   // once the Google Sheet sends confirmations
 
   var seq = 0;
   function guestHTML(id, n) {
     return '<div class="guest-top"><span class="guest-no">' + (n === 1 ? 'Your reply' : 'Your plus one') + '</span>' +
       (n > 1 ? '<button type="button" class="rm" data-rm>Remove</button>' : '') + '</div>' +
-      '<label class="fld"><span>Full name</span><input type="text" name="name-' + id + '" required autocomplete="' + (n === 1 ? 'name' : 'off') + '" placeholder="First and last name"></label>' +
+      '<label class="fld"><span>Full name</span><input type="text" name="name-' + id + '" required maxlength="80" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="' + (n === 1 ? 'name' : 'off') + '" placeholder="First and last name"></label>' +
       '<fieldset class="fset"><legend>Will ' + (n === 1 ? 'you' : 'they') + ' be joining us?</legend><div class="choice">' +
         '<label class="yes"><input type="radio" name="att-' + id + '" value="yes" required><span>Joyfully accepts</span></label>' +
         '<label class="no"><input type="radio" name="att-' + id + '" value="no"><span>Regretfully declines</span></label>' +
       '</div></fieldset>' +
-      '<label class="fld diet"><span>Dietary restrictions <em>optional</em></span><input type="text" name="diet-' + id + '" placeholder="Allergies, vegetarian…"></label>';
+      '<label class="fld diet"><span>Dietary restrictions <em>optional</em></span><input type="text" name="diet-' + id + '" maxlength="200" placeholder="Allergies, vegetarian…"></label>';
   }
   function renumber() {
     var gs = list.querySelectorAll('.guest');
@@ -1397,6 +1411,7 @@ window.Motion = (function () {
       };
     });
   }
+  function firstName(n) { var f = String(n).trim().split(/\s+/)[0]; return f.charAt(0).toUpperCase() + f.slice(1); }
   function fail(text, el) {
     msg.textContent = text;
     if (msg.animate && !reduced) msg.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
@@ -1408,98 +1423,122 @@ window.Motion = (function () {
     var guests = collect(), gEls = list.querySelectorAll('.guest');
     for (var i = 0; i < guests.length; i++) {
       if (!guests[i].name) return fail('Please add a name for ' + (i ? 'your plus one' : 'yourself') + '.', gEls[i].querySelector('input[type=text]'));
-      if (!guests[i].attending) return fail('Please let us know whether ' + guests[i].name.split(' ')[0] + ' can make it.', gEls[i].querySelector('input[type=radio]'));
+      if (!guests[i].attending) return fail('Please let us know whether ' + firstName(guests[i].name) + ' can make it.', gEls[i].querySelector('input[type=radio]'));
     }
     var email = $('email');
-    if (!email.value.trim() || !email.checkValidity()) return fail('Please add an email address we can reach you at.', email);
-    if ($('website').value) return; // a bot filled the hidden field
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(email.value.trim())) return fail('Please add your full email address, like name@gmail.com.', email);
 
     var payload = {
       id: (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).toUpperCase(),
       submittedAt: new Date().toISOString(),
       email: email.value.trim(), message: $('message').value.trim(), guests: guests,
-      updates: earlier(guests),   // the time of the earlier reply this one replaces, or ''
+      // a hidden field only bots fill in. The reply is still sent, in case a browser filled it in by itself, but its
+      // subject is flagged so Amy can spot spam
+      bot: !!$('website').value,
+      // a reply sent from a preview on this computer is saved and confirmed like any other, but the script doesn't email
+      // Amy about it (and a preview never sends her a FormSubmit copy either)
+      test: local,
     };
 
-    if (!C.emailTo && !C.endpoint) {
-      var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (!spareTo() && !C.endpoint) {
       if (!local) return fail("Online RSVPs aren't open just yet. Please check back soon!");
       console.info('[RSVP preview — not saved]', payload);
       return thanks(payload, true);
     }
     btn.disabled = true; btn.textContent = 'Sending…';
-    // the email service can take up to a minute to answer: after a few seconds, say so, so nobody leaves or sends twice
+    // sending can take a while on a slow connection: after a few seconds, say so, so nobody leaves or sends twice
     var slow = setTimeout(function () { msg.textContent = 'Still sending. This can take up to a minute, so please keep this page open.'; }, 6000);
-    var jobs = [];
-    if (C.emailTo) jobs.push(emailIt(payload));
-    if (C.endpoint) jobs.push(sheetIt(payload));
-    Promise.all(jobs)
-      .then(function () {
-        clearTimeout(slow); msg.textContent = '';
-        sentHere = sentHere.concat({ names: guests.map(function (g) { return g.name; }), at: payload.submittedAt,
-          guests: guests, email: payload.email, message: payload.message }).slice(-12);
-        try { localStorage.setItem(KEY, JSON.stringify(sentHere)); } catch (_) {}
-        thanks(payload);
-      })
-      .catch(function () { clearTimeout(slow); fail("Something went wrong sending your RSVP. Please try again, or message Amy or Bobby directly."); })
-      .then(function () { btn.disabled = false; btn.textContent = 'Send'; });
+    /* Where the reply goes. The Google script does everything in one step: it saves the reply in the sheet, emails the
+       guest a confirmation and emails Amy. FormSubmit, an email straight to Amy, is the spare: it's used when the script
+       fails or hasn't answered after 20 seconds, and for Amy's copy when the script saved the reply but didn't email her
+       (an older script, or its daily email limit). The reply has arrived once either of them takes it, and nobody is
+       left looking at "Sending…" for more than 75 seconds. */
+    var over = false, google = C.endpoint ? 'waiting' : 'off', spare = 'unused', hurry, cap;
+    function finish(ok, confirmed, timedOut) {
+      if (over) return; over = true; clearTimeout(slow); clearTimeout(hurry); clearTimeout(cap);
+      btn.disabled = false; btn.textContent = 'Send';
+      if (ok) { msg.textContent = ''; thanks(payload, false, confirmed); }
+      else if (timedOut) fail("This is taking too long, so we can't tell whether your RSVP went through. Please try again in a few minutes, or message Amy or Bobby directly.");
+      else fail('Something went wrong sending your RSVP. Please try again, or message Amy or Bobby directly.');
+    }
+    function giveUp() { if (google !== 'waiting' && spare === 'failed') finish(false); }   // both have said no
+    function useSpare() {
+      if (spare !== 'unused') return;
+      if (!spareTo()) { spare = 'failed'; return giveUp(); }
+      spare = 'waiting';
+      emailIt(payload, google !== 'off').then(function () { spare = 'ok'; finish(true, false); }, function () { spare = 'failed'; giveUp(); });
+    }
+    if (google === 'off') useSpare();
+    else {
+      sheetIt(payload).then(function (j) {
+        google = 'ok';
+        // saved, but the script didn't email Amy: send her copy in the background, without keeping the guest waiting
+        if (j.notified !== true && spareTo() && spare === 'unused') { spare = 'copy'; emailIt(payload, false, true).catch(function () {}); }
+        finish(true, !!j.confirmed);
+      }, function () { google = 'failed'; useSpare(); giveUp(); });
+      hurry = setTimeout(useSpare, 20000);
+    }
+    cap = setTimeout(function () { finish(false, false, true); }, 75000);
   });
 
-  /* one email per reply, which FormSubmit lays out as a table: who replied, whether each is coming, what they can't eat,
-     how many are coming in all, and their note. Replying to the email answers the guest. */
-  function emailIt(p) {
+  /* An email to Amy through FormSubmit, laid out as a table: who replied, whether each is coming, what they can't eat,
+     how many are coming in all, and their note. Replying to it answers the guest. With `backup`, this email is the only
+     way the reply got through, so it says the guest list may be missing it. With `background`, the browser finishes
+     sending it even if the guest closes the page. */
+  function emailIt(p, backup, background) {
     var g = p.guests, yes = g.filter(function (x) { return x.attending === 'yes'; }).length;
     var said = function (x) { return x.attending === 'yes' ? 'Yes, joyfully accepts' : 'No, regretfully declines'; };
     var diet = function (x) { return x.attending === 'yes' ? (x.dietary || 'None') : '—'; };
     var d = {
-      _subject: (p.updates ? 'Updated RSVP: ' : 'New RSVP: ') + g.map(function (x) { return x.name; }).join(' & ') + ' (' + (yes ? yes + ' attending' : 'not attending') + ')',
+      _subject: (p.bot ? '[Possible spam] ' : '') + 'New RSVP' + (backup ? ' (check the guest list)' : '') + ': ' +
+        g.map(function (x) { return x.name; }).join(' & ') + ' (' + (yes ? yes + ' attending' : 'not attending') + ')',
       _template: 'table', _captcha: 'false', _replyto: p.email,
     };
-    if (p.updates) {
-      var when = p.updates;
-      try { when = new Date(p.updates).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (_) {}
-      d['Updated reply'] = 'This replaces their earlier reply, sent ' + when + ' (Eastern). Go by this one.';
-    }
+    if (backup) d['Please note'] = 'This RSVP came by the backup route. It may be missing from the Google Sheet guest list, and the guest may not have been emailed a confirmation.';
     d['Name'] = g[0].name; d['Attending'] = said(g[0]); d['Dietary restrictions'] = diet(g[0]);
     if (g[1]) { d['Plus one'] = g[1].name; d['Plus one attending'] = said(g[1]); d['Plus one dietary restrictions'] = diet(g[1]); }
     else d['Plus one'] = 'None';
     d['Total attending'] = String(yes);
     d['Email'] = p.email;
     d['Note to the couple'] = p.message || '—';
-    return fetch('https://formsubmit.co/ajax/' + C.emailTo.trim(), {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d),
+    return fetch('https://formsubmit.co/ajax/' + spareTo(), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d), keepalive: !!background,
     })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j || String(j.success) !== 'true') throw new Error((j && j.message) || 'not sent'); });
   }
 
-  // a row per guest in the Google Sheet. text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight
+  // The Google script: a row per guest in the sheet, a confirmation to the guest, an email to Amy. text/plain keeps this a
+  // "simple" request, so Apps Script needs no CORS preflight. Only a readable answer saying ok counts as saved: Google's
+  // error pages can't be read from the site, so they count as a failure, never as a save. A request that didn't get
+  // through is tried once more; the script handles each reply id once, so that never makes a second row or email.
   function sheetIt(p) {
     var body = JSON.stringify(p);
-    return fetch(C.endpoint, { method: 'POST', body: body })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'bad'); })
+    function send() { return fetch(C.endpoint, { method: 'POST', body: body }).then(function (r) { return r.json(); }); }
+    return send()
       .catch(function (err) {
-        // the response was unreadable (a redirect or CORS quirk): send once more blind; the same id lets duplicates be spotted
-        if (err && err.name === 'TypeError') return fetch(C.endpoint, { method: 'POST', body: body, mode: 'no-cors' }).then(function () {});
+        if (err && err.name === 'TypeError') return new Promise(function (res) { setTimeout(res, 1500); }).then(send);
         throw err;
-      });
+      })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'bad'); return j; });
   }
 
-  function thanks(p, preview, returning) {
+  function thanks(p, preview, confirmed) {
     var yes = p.guests.filter(function (g) { return g.attending === 'yes'; }).length;
-    var first = p.guests[0].name.split(' ')[0];
+    var first = firstName(p.guests[0].name);
     $('done-h').textContent = yes ? 'Thank you, ' + first + '!' : "We'll miss you, " + first;
-    $('done-p').textContent = (returning ? 'We have your reply. ' : p.updates ? "We've updated your reply. " : '') +
+    $('done-p').textContent =
       (yes ? "We can't wait to celebrate with you on March 7." : "Thank you for letting us know — you'll be with us in spirit.") +
       (preview ? ' (Preview: this reply was not saved.)' : '');
+    $('done-note').textContent = confirmed
+      ? "We've emailed a confirmation to " + p.email + '. If anything changes, just reply to it.'
+      : 'If anything changes, please let Amy know directly.';
     $('done-list').innerHTML = '';
     p.guests.forEach(function (g) {
       var li = document.createElement('li'); li.textContent = g.name;
       var b = document.createElement('b'); b.textContent = g.attending === 'yes' ? '· Attending' : '· Not attending';
       li.appendChild(b); $('done-list').appendChild(li);
     });
-    if (returning) { box.classList.add('sent'); return; }
     var go = function () {
       box.classList.add('sent');
       var done = $('done');
@@ -1514,23 +1553,15 @@ window.Motion = (function () {
     if (reduced || !form.animate) return go();
     form.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.98) translateY(-10px)' }], { duration: 380, easing: 'cubic-bezier(.65,0,.35,1)' }).onfinish = go;
   }
-  $('again').addEventListener('click', function () { box.classList.remove('sent'); });
+  // a fresh, empty form, for replying on someone else's behalf (a parent, say) from the same phone
+  $('another').addEventListener('click', function () {
+    list.innerHTML = ''; addGuest(false);
+    $('email').value = ''; $('message').value = ''; msg.textContent = '';
+    box.classList.remove('sent');
+    if (box.getBoundingClientRect().top < 0) $('rsvp').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    list.querySelector('input').focus({ preventScroll: true });
+  });
 
-  function restore(r) {   // put a reply's answers back in the form
-    while (list.children.length < Math.min(r.guests.length, C.maxGuests || 2)) addGuest(false);
-    r.guests.forEach(function (g, i) {
-      var el = list.children[i]; if (!el) return;
-      var id = el.dataset.id, radio = el.querySelector('input[name="att-' + id + '"][value="' + g.attending + '"]');
-      el.querySelector('[name="name-' + id + '"]').value = g.name || '';
-      if (radio) { radio.checked = true; el.dataset.att = g.attending; }
-      el.querySelector('[name="diet-' + id + '"]').value = g.dietary || '';
-    });
-    $('email').value = r.email || ''; $('message').value = r.message || '';
-  }
-  var latest = sentHere[sentHere.length - 1];
-  if (latest && Array.isArray(latest.guests) && latest.guests.length && latest.guests[0].name) {
-    try { restore(latest); thanks(latest, false, true); } catch (_) { box.classList.remove('sent'); }
-  }
   box.classList.add('ready');
 })();
 </script>
