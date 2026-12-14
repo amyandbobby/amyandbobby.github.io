@@ -1534,7 +1534,8 @@ window.Motion = (function () {
       (yes ? "We can't wait to celebrate with you on March 7." : "Thank you for letting us know — you'll be with us in spirit.") +
       (preview ? ' (Preview: this reply was not saved.)' : '');
     $('done-note').textContent = confirmed
-      ? "We've emailed a confirmation to " + p.email + '. If anything changes, just reply to it.'
+      ? "We've emailed a confirmation to " + p.email + ". If you don't see it in a few minutes, please check your spam or " +
+        'promotions folder. If anything changes, just reply to that email.'
       : 'If anything changes, please let Amy know directly.';
     $('done-list').innerHTML = '';
     p.guests.forEach(function (g) {
